@@ -1,5 +1,6 @@
 /** EN: Guided workspace shell orchestrating Case Selector, 3-Step Progress Stepper, and active step views. | ES: Contenedor guiado que orquesta el Selector de Casos, la Barra de Progreso en 3 Pasos y las vistas activas. */
 
+import { localizeCaseSummary } from "../i18n/content_es.ts";
 import { getTranslation } from "../i18n/translations.ts";
 import { actions, appStore } from "../state/store.ts";
 import { ActiveStep, CaseStudySummary, Language } from "../types/index.ts";
@@ -91,7 +92,8 @@ export class SplitPaneComponent {
         <span class="case-switcher-label">${getTranslation("selectCasePrompt", lang)}</span>
         <div class="case-tabs-nav" role="tablist" aria-label="${escapeHtml(getTranslation("selectCasePrompt", lang))}">
           ${cases
-            .map((c, idx) => {
+            .map((rawCase, idx) => {
+              const c = localizeCaseSummary(rawCase, lang);
               const isSelected = c.id === activeTabId;
               const shortTitle = c.title.split(":")[0] || c.title;
               return `

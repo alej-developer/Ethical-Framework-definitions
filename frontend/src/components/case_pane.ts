@@ -1,5 +1,6 @@
 /** EN: Step 1 view component rendering the linguistic case study, empirical corpus artifacts, baseline matrix, and regulatory implications. | ES: Componente de vista del Paso 1 que renderiza el caso de estudio linguistico, artefactos del corpus, matriz base e implicaciones regulatorias. */
 
+import { localizeCaseStudy } from "../i18n/content_es.ts";
 import { getTranslation } from "../i18n/translations.ts";
 import { actions, appStore } from "../state/store.ts";
 import { CaseStudy, CaseStudySummary, Language } from "../types/index.ts";
@@ -98,16 +99,17 @@ export class CasePaneComponent {
       return;
     }
 
-    const transparency = currentCase.baseline_matrix.TRANSPARENCY ?? 0.5;
-    const accountability = currentCase.baseline_matrix.ACCOUNTABILITY ?? 0.5;
-    const fairness = currentCase.baseline_matrix.FAIRNESS ?? 0.5;
+    const localizedCase = localizeCaseStudy(currentCase, lang);
+    const transparency = localizedCase.baseline_matrix.TRANSPARENCY ?? 0.5;
+    const accountability = localizedCase.baseline_matrix.ACCOUNTABILITY ?? 0.5;
+    const fairness = localizedCase.baseline_matrix.FAIRNESS ?? 0.5;
 
     this.container.innerHTML = `
       <section
         id="case-tabpanel"
         class="surface-card ${isLoading ? "is-loading" : ""}"
         role="tabpanel"
-        aria-labelledby="case-tab-${escapeHtml(selectedId ?? currentCase.id)}"
+        aria-labelledby="case-tab-${escapeHtml(selectedId ?? localizedCase.id)}"
         aria-busy="${isLoading ? "true" : "false"}"
       >
         ${errorHtml}
@@ -115,18 +117,18 @@ export class CasePaneComponent {
         <!-- EN: Editorial Case Header | ES: Cabecera Editorial del Caso -->
         <header class="case-hero">
           <div class="case-meta-row">
-            <span class="meta-chip meta-chip-accent">${escapeHtml(currentCase.domain_category.replace(/_/g, " "))}</span>
-            <span class="meta-chip">${escapeHtml(currentCase.nlp_domain)}</span>
-            <span class="meta-chip">${escapeHtml(currentCase.task_type)}</span>
+            <span class="meta-chip meta-chip-accent">${escapeHtml(localizedCase.domain_category.replace(/_/g, " "))}</span>
+            <span class="meta-chip">${escapeHtml(localizedCase.nlp_domain)}</span>
+            <span class="meta-chip">${escapeHtml(localizedCase.task_type)}</span>
           </div>
-          <h2 class="case-headline">${escapeHtml(currentCase.title)}</h2>
-          <p class="context-body">${escapeHtml(currentCase.context_description)}</p>
+          <h2 class="case-headline">${escapeHtml(localizedCase.title)}</h2>
+          <p class="context-body">${escapeHtml(localizedCase.context_description)}</p>
         </header>
 
         <!-- EN: Ethical Dilemma Callout | ES: Cuadro Destacado de Dilema Etico -->
         <div class="dilemma-callout" role="alert">
           <span class="callout-kicker">${getTranslation("dilemmaHeading", lang)}</span>
-          <p>${escapeHtml(currentCase.dilemma)}</p>
+          <p>${escapeHtml(localizedCase.dilemma)}</p>
         </div>
 
         <!-- EN: Baseline Ethical Matrix with Progress Bars | ES: Matriz Etica Base con Barras de Progreso -->
@@ -194,7 +196,7 @@ export class CasePaneComponent {
         <div class="section-block">
           <h3 class="section-heading">${getTranslation("regulatoryHeading", lang)}</h3>
           <div class="regulatory-grid">
-            ${Object.entries(currentCase.regulatory_implications)
+            ${Object.entries(localizedCase.regulatory_implications)
               .map(
                 ([framework, text]) => `
               <div class="reg-card">
