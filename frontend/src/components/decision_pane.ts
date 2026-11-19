@@ -1,8 +1,9 @@
-/** EN: Right split pane component rendering interactive decision tree, rationale input, per-framework statutory audit breakdown, and global reference legislation. | ES: Componente del panel derecho que renderiza el arbol de decision interactivo, entrada de justificacion, auditoria individual por marco regulatorio y legislacion global de consulta. */
+/** EN: Steps 2, 3, and Global Reference Legislation view component with compact framework filtering, surgical rationale editing, and detailed per-framework audit results. | ES: Componente de vistas para los Pasos 2, 3 y Legislacion Global de Consulta con filtrado compacto de marcos, edicion quirurgica de justificacion y auditoria detallada por marco. */
 
 import { getTranslation, Translations } from "../i18n/translations.ts";
 import { actions, appStore } from "../state/store.ts";
 import {
+  ActiveStep,
   AlignmentStatus,
   BindingLevel,
   CaseStudy,
@@ -12,10 +13,10 @@ import {
   FrameworkRegion,
   Language,
   ReferenceFrameworkInfo,
+  RegionFilter,
 } from "../types/index.ts";
 import { escapeHtml } from "../utils/escape_html.ts";
 
-// EN: Display order and label keys for regions and binding levels | ES: Orden de visualizacion y claves de etiqueta para regiones y niveles de vinculacion
 const REGION_ORDER: FrameworkRegion[] = ["EUROPE", "AMERICAS", "ASIA_PACIFIC", "AFRICA", "INTERNATIONAL"];
 const REGION_LABEL: Record<FrameworkRegion, keyof Translations> = {
   EUROPE: "regionEurope",
@@ -31,6 +32,9 @@ const BINDING_LABEL: Record<BindingLevel, keyof Translations> = {
 };
 
 interface DecisionPaneSlice {
+  activeStep: ActiveStep;
+  regionFilter: RegionFilter;
+  referenceRegionFilter: RegionFilter;
   currentCase: CaseStudy | null;
   selectedOptionId: string | null;
   userRationale: string;
@@ -58,6 +62,9 @@ export class DecisionPaneComponent {
   private init(): void {
     appStore.subscribeSelector<DecisionPaneSlice>(
       (state) => ({
+        activeStep: state.activeStep,
+        regionFilter: state.regionFilter,
+        referenceRegionFilter: state.referenceRegionFilter,
         currentCase: state.currentCase,
         selectedOptionId: state.selectedOptionId,
         userRationale: state.userRationale,
@@ -70,9 +77,11 @@ export class DecisionPaneComponent {
         language: state.language,
       }),
       (slice, prevSlice) => {
-        // EN: Surgical DOM update when only userRationale changes so textarea preserves focus and caret | ES: Actualizacion quirurgica del DOM cuando solo cambia userRationale para que el textarea conserve foco y cursor
         if (
           prevSlice &&
+          prevSlice.activeStep === slice.activeStep &&
+          prevSlice.regionFilter === slice.regionFilter &&
+          prevSlice.referenceRegionFilter === slice.referenceRegionFilter &&
           prevSlice.currentCase === slice.currentCase &&
           prevSlice.selectedOptionId === slice.selectedOptionId &&
           prevSlice.selectedFrameworks === slice.selectedFrameworks &&
@@ -88,18 +97,7 @@ export class DecisionPaneComponent {
           return;
         }
 
-        this.render(
-          slice.currentCase,
-          slice.selectedOptionId,
-          slice.userRationale,
-          slice.selectedFrameworks,
-          slice.availableFrameworks,
-          slice.referenceFrameworks,
-          slice.latestImpact,
-          slice.isLoading,
-          slice.errorMessage,
-          slice.language,
-        );
+        this.render(slice);
       },
     );
   }
@@ -123,235 +121,370 @@ export class DecisionPaneComponent {
     }
   }
 
-  private render(
-    currentCase: CaseStudy | null,
-    selectedOptionId: string | null,
-    rationale: string,
-    frameworks: string[],
-    availableFrameworks: FrameworkInfo[],
-    referenceFrameworks: ReferenceFrameworkInfo[],
-    impact: DecisionImpactResponse | null,
-    isLoading: boolean,
-    errorMessage: string | null,
-    lang: Language,
-  ): void {
-    const isRationaleValid = rationale.trim().length >= 10;
+  private render(slice: DecisionPaneSlice): void {
+    if (slice.activeStep === "reference") {
+      this.renderReferenceView(slice);
+      return;
+    }
+    if (slice.activeStep === 3) {
+      this.renderResultsView(slice);
+      return;
+    }
+    this.renderDecisionView(slice);
+  }
+
+  private renderErrorAlert(errorMessage: string | null, isLoading: boolean, lang: Language): string {
+    if (!errorMessage) return "";
+    return `
+      <div class="alert-error" role="alert" aria-live="assertive">
+        <span><strong>${getTranslation("errorTitle", lang)}:</strong> ${escapeHtml(errorMessage)}</span>
+        <button type="button" id="btn-dismiss-error" class="btn-secondary" ${isLoading ? "disabled" : ""}>${getTranslation("retryButtonText", lang)}</button>
+      </div>
+    `;
+  }
+
+  private renderDecisionView(slice: DecisionPaneSlice): void {
+    const {
+      currentCase,
+      selectedOptionId,
+      userRationale,
+      selectedFrameworks,
+      availableFrameworks,
+      regionFilter,
+      isLoading,
+      errorMessage,
+      language: lang,
+    } = slice;
+
+    const isRationaleValid = userRationale.trim().length >= 10;
     const canSubmit = Boolean(currentCase && selectedOptionId && isRationaleValid && !isLoading);
 
+    const visibleFrameworks =
+      regionFilter === "ALL"
+        ? availableFrameworks
+        : availableFrameworks.filter((f) => f.region === regionFilter);
+
     this.container.innerHTML = `
-      <div class="pane ${isLoading ? "is-loading" : ""}" role="region" aria-labelledby="right-pane-heading" aria-busy="${isLoading ? "true" : "false"}">
-        <div class="pane-header">
-          <h2 id="right-pane-heading" class="pane-title">${getTranslation("decisionTreeHeading", lang)}</h2>
-          <p class="pane-subtitle">${getTranslation("decisionTreeDesc", lang)}</p>
-        </div>
+      <section class="surface-card ${isLoading ? "is-loading" : ""}" aria-busy="${isLoading ? "true" : "false"}">
+        ${this.renderErrorAlert(errorMessage, isLoading, lang)}
 
-        <div class="pane-content">
-          ${
-            errorMessage
-              ? `
-            <div class="alert-error" role="alert" aria-live="assertive">
-              <span><strong>${getTranslation("errorTitle", lang)}:</strong> ${escapeHtml(errorMessage)}</span>
-              <button type="button" id="btn-dismiss-error" class="btn-lang-toggle" ${isLoading ? "disabled" : ""}>${getTranslation("retryButtonText", lang)}</button>
-            </div>
-          `
-              : ""
-          }
+        ${
+          !currentCase
+            ? `
+          <div class="empty-state">
+            <p class="empty-state-title">${getTranslation("emptyStateTitle", lang)}</p>
+            <p class="empty-state-text">${getTranslation("selectCaseForDecisionsText", lang)}</p>
+          </div>
+        `
+            : `
+          <header class="view-header">
+            <h2 class="view-title">${getTranslation("decisionTreeHeading", lang)}</h2>
+            <p class="view-subtitle">${getTranslation("decisionTreeDesc", lang)}</p>
+          </header>
 
-          ${
-            !currentCase
-              ? `
-            <div class="empty-state">
-              <p class="empty-state-title">${getTranslation("emptyStateTitle", lang)}</p>
-              <p class="empty-state-text">${getTranslation("selectCaseForDecisionsText", lang)}</p>
-            </div>
-          `
-              : `
-            <!-- EN: Interactive Decision Tree | ES: Arbol de Decision Interactivo -->
-            <fieldset class="section-block decision-fieldset">
-              <legend class="section-label">${getTranslation("decisionTreeHeading", lang)}</legend>
-              <div class="decision-tree-group" role="radiogroup" aria-label="${escapeHtml(getTranslation("decisionTreeHeading", lang))}">
-                ${currentCase.decision_options
-                  .map(
-                    (opt) => `
-                  <label 
-                    class="decision-option-card ${opt.id === selectedOptionId ? "selected" : ""}" 
-                    for="radio-${escapeHtml(opt.id)}"
-                  >
-                    <input 
-                      type="radio" 
-                      id="radio-${escapeHtml(opt.id)}" 
-                      name="decision-option" 
-                      class="decision-radio" 
-                      value="${escapeHtml(opt.id)}"
-                      ${opt.id === selectedOptionId ? "checked" : ""}
-                    />
-                    <div class="option-body">
-                      <span class="option-strategy-chip">${escapeHtml(opt.strategy)}</span>
+          <!-- EN: Decision Alternatives | ES: Alternativas de Decision -->
+          <fieldset class="section-block decision-fieldset">
+            <legend class="section-heading">${getTranslation("decisionTreeHeading", lang)}</legend>
+            <div class="decision-tree-group" role="radiogroup" aria-label="${escapeHtml(getTranslation("decisionTreeHeading", lang))}">
+              ${currentCase.decision_options
+                .map(
+                  (opt) => `
+                <label
+                  class="decision-option-card ${opt.id === selectedOptionId ? "selected" : ""}"
+                  for="radio-${escapeHtml(opt.id)}"
+                >
+                  <input
+                    type="radio"
+                    id="radio-${escapeHtml(opt.id)}"
+                    name="decision-option"
+                    class="decision-radio"
+                    value="${escapeHtml(opt.id)}"
+                    ${opt.id === selectedOptionId ? "checked" : ""}
+                  />
+                  <div class="option-body">
+                    <div class="option-header-row">
                       <strong class="option-title">${escapeHtml(opt.title)}</strong>
-                      <p class="option-desc">${escapeHtml(opt.description)}</p>
-                      
-                      <div class="modifier-chips-row" aria-label="Estimated Impact Modifiers">
-                        ${Object.entries(opt.dimension_modifiers)
-                          .map(([dim, val]) => {
-                            const sign = val > 0 ? "+" : "";
-                            const cls = val > 0 ? "positive" : val < 0 ? "negative" : "neutral";
-                            return `<span class="modifier-chip ${cls}">${escapeHtml(dim)}: ${sign}${val.toFixed(2)}</span>`;
-                          })
-                          .join("")}
-                      </div>
+                      <span class="option-strategy-chip">${escapeHtml(opt.strategy)}</span>
                     </div>
-                  </label>
-                `
-                  )
-                  .join("")}
-              </div>
-            </fieldset>
+                    <p class="option-desc">${escapeHtml(opt.description)}</p>
+                    <div class="modifier-chips-row" aria-label="Estimated Impact Modifiers">
+                      ${Object.entries(opt.dimension_modifiers)
+                        .map(([dim, val]) => {
+                          const sign = val > 0 ? "+" : "";
+                          const cls = val > 0 ? "positive" : val < 0 ? "negative" : "neutral";
+                          return `<span class="modifier-chip ${cls}">${escapeHtml(dim)} ${sign}${val.toFixed(2)}</span>`;
+                        })
+                        .join("")}
+                    </div>
+                  </div>
+                </label>
+              `,
+                )
+                .join("")}
+            </div>
+          </fieldset>
 
-            <!-- EN: Decision Rationale Form | ES: Formulario de Justificacion de la Decision -->
-            <div class="section-block">
-              <label for="input-user-rationale" class="section-label">${getTranslation("rationaleHeading", lang)}</label>
-              <textarea 
-                id="input-user-rationale" 
-                class="rationale-input" 
-                placeholder="${escapeHtml(getTranslation("rationalePlaceholder", lang))}"
-                aria-describedby="rationale-hint"
-              >${escapeHtml(rationale)}</textarea>
-              <div id="rationale-hint" class="form-hint">
-                <span>${getTranslation("rationaleMinCharsNote", lang)}</span>
-                <span id="rationale-char-count" class="tabular-num">${rationale.trim().length} ${getTranslation("charsLabel", lang)}</span>
+          <!-- EN: Rationale Input | ES: Justificacion de la Decision -->
+          <div class="section-block">
+            <label for="input-user-rationale" class="section-heading">${getTranslation("rationaleHeading", lang)}</label>
+            <textarea
+              id="input-user-rationale"
+              class="rationale-input"
+              placeholder="${escapeHtml(getTranslation("rationalePlaceholder", lang))}"
+              aria-describedby="rationale-hint"
+            >${escapeHtml(userRationale)}</textarea>
+            <div id="rationale-hint" class="form-hint">
+              <span>${getTranslation("rationaleMinCharsNote", lang)}</span>
+              <span id="rationale-char-count" class="tabular-num">${userRationale.trim().length} ${getTranslation("charsLabel", lang)}</span>
+            </div>
+          </div>
+
+          <!-- EN: Compact Filterable Regulatory Frameworks Selector | ES: Selector Compacto y Filtrable de Marcos Regulatorios -->
+          <div class="section-block">
+            <div class="framework-toolbar">
+              <div>
+                <h3 class="section-heading">${getTranslation("frameworksHeading", lang)}</h3>
+                <p class="section-subtitle tabular-num">${selectedFrameworks.length} / ${availableFrameworks.length} ${getTranslation("selectedFrameworksCountLabel", lang)}</p>
+              </div>
+              <div class="framework-quick-actions">
+                <button type="button" id="btn-select-all-fw" class="btn-chip">${getTranslation("selectAllBtn", lang)}</button>
+                <button type="button" id="btn-select-binding-fw" class="btn-chip">${getTranslation("selectBindingOnlyBtn", lang)}</button>
               </div>
             </div>
 
-            <!-- EN: Target Frameworks Selector | ES: Selector de Marcos Objetivo -->
-            <div class="section-block">
-              <span class="section-label">${getTranslation("frameworksHeading", lang)}</span>
-              ${this.renderFrameworkSelector(availableFrameworks, frameworks, lang)}
+            <div class="region-filter-bar" role="group" aria-label="Filter by region">
+              <button type="button" class="filter-pill ${regionFilter === "ALL" ? "active" : ""}" data-region-filter="ALL">
+                ${getTranslation("filterAllRegions", lang)} (${availableFrameworks.length})
+              </button>
+              ${REGION_ORDER.map((r) => {
+                const count = availableFrameworks.filter((f) => f.region === r).length;
+                if (count === 0) return "";
+                return `
+                  <button type="button" class="filter-pill ${regionFilter === r ? "active" : ""}" data-region-filter="${r}">
+                    ${getTranslation(REGION_LABEL[r], lang)} (${count})
+                  </button>`;
+              }).join("")}
             </div>
 
-            <!-- EN: Submit Evaluation Action | ES: Accion de Envio de Evaluacion -->
-            <button 
-              type="button" 
-              id="btn-execute-eval" 
-              class="btn-submit-eval" 
+            <div class="frameworks-compact-grid">
+              ${visibleFrameworks
+                .map(
+                  (f) => `
+                <label class="framework-card ${selectedFrameworks.includes(f.id) ? "selected" : ""}" for="cb-framework-${escapeHtml(f.id)}">
+                  <input
+                    type="checkbox"
+                    id="cb-framework-${escapeHtml(f.id)}"
+                    class="cb-framework"
+                    value="${escapeHtml(f.id)}"
+                    ${selectedFrameworks.includes(f.id) ? "checked" : ""}
+                  />
+                  <div class="framework-card-body">
+                    <div class="framework-card-top">
+                      <strong class="framework-card-title">${escapeHtml(f.name)}</strong>
+                    </div>
+                    <div class="framework-card-meta">
+                      <span class="meta-chip">${escapeHtml(f.jurisdiction)}</span>
+                      <span class="meta-chip binding-chip binding-${escapeHtml(f.binding_level.toLowerCase())}">${getTranslation(BINDING_LABEL[f.binding_level], lang)}</span>
+                    </div>
+                  </div>
+                </label>`,
+                )
+                .join("")}
+            </div>
+          </div>
+
+          <!-- EN: Step 2 Footer Actions | ES: Acciones de Pie del Paso 2 -->
+          <footer class="step-footer">
+            <button type="button" id="btn-back-to-case" class="btn-secondary">
+              ${getTranslation("backToCaseBtn", lang)}
+            </button>
+            <button
+              type="button"
+              id="btn-execute-eval"
+              class="btn-primary"
               ${!canSubmit ? "disabled" : ""}
               aria-busy="${isLoading ? "true" : "false"}"
             >
               ${isLoading ? getTranslation("evaluatingText", lang) : getTranslation("submitButtonText", lang)}
             </button>
-
-            <!-- EN: Real-Time Results Dashboard | ES: Panel de Resultados en Tiempo Real -->
-            <div class="results-container" aria-live="polite">
-              <span class="section-label">${getTranslation("evaluationResultsHeading", lang)}</span>
-              ${
-                !impact
-                  ? `
-                <div class="empty-state">
-                  <p class="empty-state-title">${getTranslation("emptyStateTitle", lang)}</p>
-                  <p class="empty-state-text">${getTranslation("emptyStateDesc", lang)}</p>
-                </div>
-              `
-                  : `
-                <!-- EN: Multidimensional Matrix Impact Cards | ES: Tarjetas de Impacto de Matriz Multidimensional -->
-                <div class="impact-matrix-display">
-                  ${this.renderDimensionCard(
-                    getTranslation("dimensionTransparency", lang),
-                    impact.matrix.transparency.baseline_score,
-                    impact.matrix.transparency.decision_score,
-                    impact.matrix.transparency.delta,
-                    lang,
-                  )}
-                  ${this.renderDimensionCard(
-                    getTranslation("dimensionAccountability", lang),
-                    impact.matrix.accountability.baseline_score,
-                    impact.matrix.accountability.decision_score,
-                    impact.matrix.accountability.delta,
-                    lang,
-                  )}
-                  ${this.renderDimensionCard(
-                    getTranslation("dimensionFairness", lang),
-                    impact.matrix.fairness.baseline_score,
-                    impact.matrix.fairness.decision_score,
-                    impact.matrix.fairness.delta,
-                    lang,
-                  )}
-                </div>
-
-                <!-- EN: Overall Alignment Index | ES: Indice de Alineacion General -->
-                <div class="matrix-card matrix-card-centered">
-                  <span class="matrix-dim-name">${getTranslation("overallAlignmentHeading", lang)}</span>
-                  <span class="matrix-score-val matrix-score-val-lg tabular-num">
-                    ${impact.matrix.overall_alignment.toFixed(3)}
-                  </span>
-                </div>
-
-                <!-- EN: Consolidated Statutory Risk Tier Banner | ES: Banner de Nivel Consolidado de Riesgo Estatutario -->
-                <div class="verdict-banner ${this.resolveRiskClass(impact.overall_risk_tier)}">
-                  <div class="verdict-text-group">
-                    <span class="verdict-sub">${getTranslation("riskTierLabel", lang)}</span>
-                    <strong class="verdict-main">${this.translateRisk(impact.overall_risk_tier, lang)}</strong>
-                  </div>
-                  <div class="verdict-text-group verdict-text-group-end">
-                    <span class="verdict-sub">${getTranslation("complianceStatusLabel", lang)}</span>
-                    <strong class="verdict-main">${this.translateCompliance(impact.overall_compliance, lang)}</strong>
-                  </div>
-                </div>
-
-                <!-- EN: Per-Framework Statutory & Alignment Breakdown | ES: Desglose Estatutario y de Alineacion por Marco -->
-                <div class="section-block">
-                  <span class="section-label">${getTranslation("frameworkBreakdownHeading", lang)} (${impact.framework_assessments.length})</span>
-                  <div class="framework-audit-list">
-                    ${impact.framework_assessments
-                      .map((fa) => this.renderFrameworkAssessmentCard(fa, availableFrameworks, lang))
-                      .join("")}
-                  </div>
-                </div>
-
-                <!-- EN: Qualitative Trade-Off Analysis | ES: Analisis Cualitativo de Compensaciones -->
-                <div class="section-block">
-                  <span class="section-label">${getTranslation("tradeOffHeading", lang)}</span>
-                  <div class="tradeoff-box">
-                    <p>${escapeHtml(impact.trade_off_analysis)}</p>
-                  </div>
-                </div>
-
-                <!-- EN: Statutory Remediation Directives | ES: Directivas Estatutarias de Subsanacion -->
-                <div class="section-block">
-                  <span class="section-label">${getTranslation("recommendationsHeading", lang)}</span>
-                  <ul class="recs-list">
-                    ${impact.recommendations.map((rec) => `<li>${escapeHtml(rec)}</li>`).join("")}
-                  </ul>
-                </div>
-              `
-              }
-            </div>
-          `
-          }
-
-          ${
-            referenceFrameworks.length > 0
-              ? `
-            <!-- EN: Global AI Legislation Reference Catalogue (Consultation Only) | ES: Catalogo Global de Legislacion de IA (Solo Consulta) -->
-            <div class="section-block reference-legislation-section">
-              <span class="section-label">${getTranslation("referenceLegislationHeading", lang)}</span>
-              <details class="reference-legislation-details">
-                <summary class="reference-legislation-summary">
-                  <span>${getTranslation("referenceLegislationToggle", lang)}</span>
-                  <span class="meta-chip tabular-num">${referenceFrameworks.length}</span>
-                </summary>
-                <div class="reference-legislation-body">
-                  <p class="reference-legislation-desc">${getTranslation("referenceLegislationDesc", lang)}</p>
-                  ${this.renderReferenceLegislation(referenceFrameworks, lang)}
-                </div>
-              </details>
-            </div>
-          `
-              : ""
-          }
-        </div>
-      </div>
+          </footer>
+        `
+        }
+      </section>
     `;
 
-    this.attachEventListeners();
+    this.attachDecisionListeners();
+  }
+
+  private renderResultsView(slice: DecisionPaneSlice): void {
+    const { latestImpact: impact, availableFrameworks, isLoading, errorMessage, language: lang } = slice;
+
+    this.container.innerHTML = `
+      <section class="surface-card ${isLoading ? "is-loading" : ""}" aria-live="polite" aria-busy="${isLoading ? "true" : "false"}">
+        ${this.renderErrorAlert(errorMessage, isLoading, lang)}
+
+        <header class="view-header">
+          <h2 class="view-title">${getTranslation("evaluationResultsHeading", lang)}</h2>
+        </header>
+
+        ${
+          !impact
+            ? `
+          <div class="empty-state">
+            <p class="empty-state-title">${getTranslation("emptyStateTitle", lang)}</p>
+            <p class="empty-state-text">${getTranslation("emptyStateDesc", lang)}</p>
+            <div class="empty-state-action">
+              <button type="button" id="btn-adjust-decision" class="btn-primary">${getTranslation("adjustDecisionBtn", lang)}</button>
+            </div>
+          </div>
+        `
+            : `
+          <!-- EN: Top Summary Row: Verdict + Alignment Index | ES: Fila Resumen Superior: Veredicto + Indice de Alineacion -->
+          <div class="results-hero-grid">
+            <div class="verdict-banner ${this.resolveRiskClass(impact.overall_risk_tier)}">
+              <div class="verdict-text-group">
+                <span class="verdict-sub">${getTranslation("riskTierLabel", lang)}</span>
+                <strong class="verdict-main">${this.translateRisk(impact.overall_risk_tier, lang)}</strong>
+              </div>
+              <div class="verdict-text-group verdict-text-group-end">
+                <span class="verdict-sub">${getTranslation("complianceStatusLabel", lang)}</span>
+                <strong class="verdict-main">${this.translateCompliance(impact.overall_compliance, lang)}</strong>
+              </div>
+            </div>
+
+            <div class="alignment-hero-card">
+              <span class="matrix-dim-name">${getTranslation("overallAlignmentHeading", lang)}</span>
+              <span class="alignment-hero-score tabular-num">${impact.matrix.overall_alignment.toFixed(3)}</span>
+            </div>
+          </div>
+
+          <!-- EN: Multidimensional Matrix Impact Cards | ES: Tarjetas de Impacto de Matriz Multidimensional -->
+          <div class="impact-matrix-display">
+            ${this.renderDimensionCard(
+              getTranslation("dimensionTransparency", lang),
+              impact.matrix.transparency.baseline_score,
+              impact.matrix.transparency.decision_score,
+              impact.matrix.transparency.delta,
+              lang,
+            )}
+            ${this.renderDimensionCard(
+              getTranslation("dimensionAccountability", lang),
+              impact.matrix.accountability.baseline_score,
+              impact.matrix.accountability.decision_score,
+              impact.matrix.accountability.delta,
+              lang,
+            )}
+            ${this.renderDimensionCard(
+              getTranslation("dimensionFairness", lang),
+              impact.matrix.fairness.baseline_score,
+              impact.matrix.fairness.decision_score,
+              impact.matrix.fairness.delta,
+              lang,
+            )}
+          </div>
+
+          <!-- EN: Per-Framework Statutory & Alignment Audit | ES: Auditoria Individual por Marco Regulatorio -->
+          <div class="section-block">
+            <h3 class="section-heading">${getTranslation("frameworkBreakdownHeading", lang)} (${impact.framework_assessments.length})</h3>
+            <div class="framework-audit-list">
+              ${impact.framework_assessments
+                .map((fa) => this.renderFrameworkAssessmentCard(fa, availableFrameworks, lang))
+                .join("")}
+            </div>
+          </div>
+
+          <!-- EN: Trade-Off Analysis & Recommendations | ES: Analisis de Compensaciones y Recomendaciones -->
+          <div class="results-narrative-grid">
+            <div class="section-block">
+              <h3 class="section-heading">${getTranslation("tradeOffHeading", lang)}</h3>
+              <div class="tradeoff-box">
+                <p>${escapeHtml(impact.trade_off_analysis)}</p>
+              </div>
+            </div>
+
+            <div class="section-block">
+              <h3 class="section-heading">${getTranslation("recommendationsHeading", lang)}</h3>
+              <ul class="recs-list">
+                ${impact.recommendations.map((rec) => `<li>${escapeHtml(rec)}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+
+          <footer class="step-footer">
+            <button type="button" id="btn-adjust-decision" class="btn-secondary">
+              ${getTranslation("adjustDecisionBtn", lang)}
+            </button>
+          </footer>
+        `
+        }
+      </section>
+    `;
+
+    this.attachCommonListeners();
+    const adjustBtn = this.container.querySelector<HTMLButtonElement>("#btn-adjust-decision");
+    if (adjustBtn) {
+      adjustBtn.addEventListener("click", () => {
+        actions.setActiveStep(2);
+      });
+    }
+  }
+
+  private renderReferenceView(slice: DecisionPaneSlice): void {
+    const { referenceFrameworks, referenceRegionFilter, language: lang } = slice;
+    const filtered =
+      referenceRegionFilter === "ALL"
+        ? referenceFrameworks
+        : referenceFrameworks.filter((item) => item.region === referenceRegionFilter);
+
+    this.container.innerHTML = `
+      <section class="surface-card">
+        <header class="view-header">
+          <h2 class="view-title">${getTranslation("referenceLegislationHeading", lang)}</h2>
+          <p class="view-subtitle">${getTranslation("referenceLegislationDesc", lang)}</p>
+        </header>
+
+        <div class="region-filter-bar" role="group" aria-label="Filter reference legislation by region">
+          <button type="button" class="filter-pill ${referenceRegionFilter === "ALL" ? "active" : ""}" data-ref-filter="ALL">
+            ${getTranslation("filterAllRegions", lang)} (${referenceFrameworks.length})
+          </button>
+          ${REGION_ORDER.map((r) => {
+            const count = referenceFrameworks.filter((item) => item.region === r).length;
+            if (count === 0) return "";
+            return `
+              <button type="button" class="filter-pill ${referenceRegionFilter === r ? "active" : ""}" data-ref-filter="${r}">
+                ${getTranslation(REGION_LABEL[r], lang)} (${count})
+              </button>`;
+          }).join("")}
+        </div>
+
+        <div class="reference-cards-grid">
+          ${filtered
+            .map(
+              (item) => `
+            <article class="reg-card reference-card">
+              <div class="framework-card-top">
+                <strong class="reg-card-title">${escapeHtml(item.name)}</strong>
+                <span class="meta-chip binding-chip binding-${escapeHtml(item.binding_level.toLowerCase())}">${getTranslation(BINDING_LABEL[item.binding_level], lang)}</span>
+              </div>
+              <div class="framework-card-meta">
+                <span class="meta-chip">${escapeHtml(item.jurisdiction)}</span>
+                <span class="meta-chip tabular-num">${escapeHtml(item.year)}</span>
+              </div>
+              <p class="reg-card-body">${escapeHtml(item.summary)}</p>
+              <span class="reference-item-source">${getTranslation("officialReferenceLabel", lang)}: ${escapeHtml(item.official_reference)}</span>
+            </article>`,
+            )
+            .join("")}
+        </div>
+      </section>
+    `;
+
+    this.container.querySelectorAll<HTMLButtonElement>("[data-ref-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-ref-filter") as RegionFilter | null;
+        if (val) actions.setReferenceRegionFilter(val);
+      });
+    });
   }
 
   private renderFrameworkAssessmentCard(
@@ -431,64 +564,11 @@ export class DecisionPaneComponent {
     `;
   }
 
-  private renderFrameworkSelector(available: FrameworkInfo[], selected: string[], lang: Language): string {
-    // EN: Group catalogue entries by region in a fixed order | ES: Agrupar entradas del catalogo por region en orden fijo
-    return REGION_ORDER.map((region) => {
-      const group = available.filter((f) => f.region === region);
-      if (group.length === 0) return "";
-      const items = group
-        .map(
-          (f) => `
-          <label class="reg-item framework-option" for="cb-framework-${escapeHtml(f.id)}">
-            <input type="checkbox" id="cb-framework-${escapeHtml(f.id)}" class="cb-framework" value="${escapeHtml(f.id)}" ${selected.includes(f.id) ? "checked" : ""} />
-            <div class="framework-option-body">
-              <div class="framework-option-title-row">
-                <strong>${escapeHtml(f.name)}</strong>
-                <span class="meta-chip binding-chip binding-${escapeHtml(f.binding_level.toLowerCase())}">${getTranslation(BINDING_LABEL[f.binding_level], lang)}</span>
-              </div>
-              <span class="framework-option-desc">${escapeHtml(f.jurisdiction)} &middot; ${f.focus_areas.map((area) => escapeHtml(area)).join(" &middot; ")}</span>
-            </div>
-          </label>`,
-        )
-        .join("");
-      return `
-        <fieldset class="framework-region-group">
-          <legend class="framework-region-legend">${getTranslation(REGION_LABEL[region], lang)}</legend>
-          <div class="regulatory-list">${items}</div>
-        </fieldset>`;
-    }).join("");
-  }
-
-  private renderReferenceLegislation(reference: ReferenceFrameworkInfo[], lang: Language): string {
-    // EN: Group consultation-only global legislation by region | ES: Agrupar legislacion global de consulta por region
-    return REGION_ORDER.map((region) => {
-      const group = reference.filter((item) => item.region === region);
-      if (group.length === 0) return "";
-      const items = group
-        .map(
-          (item) => `
-          <article class="reg-item reference-item">
-            <div class="framework-option-title-row">
-              <strong>${escapeHtml(item.name)}</strong>
-              <span class="meta-chip binding-chip binding-${escapeHtml(item.binding_level.toLowerCase())}">${getTranslation(BINDING_LABEL[item.binding_level], lang)}</span>
-            </div>
-            <span class="framework-option-desc">${escapeHtml(item.jurisdiction)} &middot; ${escapeHtml(item.year)}</span>
-            <p class="reference-item-summary">${escapeHtml(item.summary)}</p>
-            <span class="reference-item-source">${getTranslation("officialReferenceLabel", lang)}: ${escapeHtml(item.official_reference)}</span>
-          </article>`,
-        )
-        .join("");
-      return `
-        <section class="framework-region-group">
-          <h3 class="framework-region-legend">${getTranslation(REGION_LABEL[region], lang)}</h3>
-          <div class="regulatory-list">${items}</div>
-        </section>`;
-    }).join("");
-  }
-
   private renderDimensionCard(name: string, baseline: number, current: number, delta: number, lang: Language): string {
     const sign = delta > 0 ? "+" : "";
     const deltaClass = delta > 0 ? "positive" : delta < 0 ? "negative" : "neutral";
+    const pct = Math.max(0, Math.min(100, Math.round(current * 100)));
+    const barClass = current >= 0.7 ? "bar-good" : current >= 0.4 ? "bar-warn" : "bar-low";
 
     return `
       <div class="impact-card">
@@ -499,6 +579,9 @@ export class DecisionPaneComponent {
         <div class="impact-score-row">
           <span class="impact-score-current tabular-num">${current.toFixed(2)}</span>
           <span class="impact-score-prev tabular-num">${getTranslation("wasLabel", lang)} ${baseline.toFixed(2)}</span>
+        </div>
+        <div class="score-bar" aria-hidden="true">
+          <div class="score-bar-fill ${barClass}" style="width: ${pct}%"></div>
         </div>
       </div>
     `;
@@ -531,32 +614,50 @@ export class DecisionPaneComponent {
     return getTranslation("alignmentNotAligned", lang);
   }
 
-  private attachEventListeners(): void {
-    // EN: Option selection listener | ES: Escuchador de seleccion de opcion
-    const radios = this.container.querySelectorAll<HTMLInputElement>(".decision-radio");
-    radios.forEach((r) => {
-      r.addEventListener("change", () => {
-        actions.selectOption(r.value);
-      });
-    });
-
-    // EN: Rationale input listener | ES: Escuchador de entrada de justificacion
-    const textarea = this.container.querySelector<HTMLTextAreaElement>("#input-user-rationale");
-    if (textarea) {
-      textarea.addEventListener("input", () => {
-        actions.setUserRationale(textarea.value);
+  private attachCommonListeners(): void {
+    const retryBtn = this.container.querySelector<HTMLButtonElement>("#btn-dismiss-error");
+    if (retryBtn) {
+      retryBtn.addEventListener("click", async () => {
+        await actions.retryLastOperation();
       });
     }
+  }
 
-    // EN: Framework toggle listeners | ES: Escuchadores de alternancia de marcos
-    const cbs = this.container.querySelectorAll<HTMLInputElement>(".cb-framework");
-    cbs.forEach((cb) => {
-      cb.addEventListener("change", () => {
-        actions.toggleFramework(cb.value);
+  private attachDecisionListeners(): void {
+    this.attachCommonListeners();
+
+    this.container.querySelectorAll<HTMLInputElement>(".decision-radio").forEach((r) => {
+      r.addEventListener("change", () => actions.selectOption(r.value));
+    });
+
+    const textarea = this.container.querySelector<HTMLTextAreaElement>("#input-user-rationale");
+    if (textarea) {
+      textarea.addEventListener("input", () => actions.setUserRationale(textarea.value));
+    }
+
+    this.container.querySelectorAll<HTMLInputElement>(".cb-framework").forEach((cb) => {
+      cb.addEventListener("change", () => actions.toggleFramework(cb.value));
+    });
+
+    this.container.querySelectorAll<HTMLButtonElement>("[data-region-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-region-filter") as RegionFilter | null;
+        if (val) actions.setRegionFilter(val);
       });
     });
 
-    // EN: Submit button listener reading live state from store | ES: Escuchador de boton de envio leyendo estado vivo desde el store
+    this.container.querySelector<HTMLButtonElement>("#btn-select-all-fw")?.addEventListener("click", () => {
+      actions.selectAllFrameworks();
+    });
+
+    this.container.querySelector<HTMLButtonElement>("#btn-select-binding-fw")?.addEventListener("click", () => {
+      actions.selectBindingFrameworks();
+    });
+
+    this.container.querySelector<HTMLButtonElement>("#btn-back-to-case")?.addEventListener("click", () => {
+      actions.setActiveStep(1);
+    });
+
     const submitBtn = this.container.querySelector<HTMLButtonElement>("#btn-execute-eval");
     if (submitBtn) {
       submitBtn.addEventListener("click", async () => {
@@ -569,14 +670,6 @@ export class DecisionPaneComponent {
             selectedFrameworks,
           );
         }
-      });
-    }
-
-    // EN: Error retry button | ES: Boton de reintento ante error
-    const retryBtn = this.container.querySelector<HTMLButtonElement>("#btn-dismiss-error");
-    if (retryBtn) {
-      retryBtn.addEventListener("click", async () => {
-        await actions.retryLastOperation();
       });
     }
   }

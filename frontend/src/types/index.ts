@@ -186,8 +186,14 @@ export type FailedOperation =
       frameworks: string[];
     };
 
+export type ActiveStep = 1 | 2 | 3 | "reference";
+export type RegionFilter = "ALL" | FrameworkRegion;
+
 export interface AppState {
   language: Language;
+  activeStep: ActiveStep;
+  regionFilter: RegionFilter;
+  referenceRegionFilter: RegionFilter;
   cases: CaseStudySummary[];
   selectedCaseId: string | null;
   currentCase: CaseStudy | null;

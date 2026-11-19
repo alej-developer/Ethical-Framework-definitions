@@ -8,6 +8,17 @@ export interface Translations {
   architectureBadge: string;
   skipToContent: string;
   languageToggle: string;
+  step1Label: string;
+  step2Label: string;
+  step3Label: string;
+  stepReferenceLabel: string;
+  nextToDecisionBtn: string;
+  backToCaseBtn: string;
+  adjustDecisionBtn: string;
+  filterAllRegions: string;
+  selectAllBtn: string;
+  selectBindingOnlyBtn: string;
+  selectedFrameworksCountLabel: string;
   caseStudiesSectionTitle: string;
   caseStudiesSectionDesc: string;
   selectCasePrompt: string;
@@ -92,7 +103,18 @@ export const dictionary: Record<Language, Translations> = {
     architectureBadge: "Clean Architecture / SOLID",
     skipToContent: "Skip to main content",
     languageToggle: "ES",
-    caseStudiesSectionTitle: "1. Linguistic Case Study",
+    step1Label: "1. Case & Evidence",
+    step2Label: "2. Decision & Frameworks",
+    step3Label: "3. Results & Audit",
+    stepReferenceLabel: "Global Legislation",
+    nextToDecisionBtn: "Continue to Decision & Frameworks →",
+    backToCaseBtn: "← Back to Case Study",
+    adjustDecisionBtn: "← Adjust Decision or Frameworks",
+    filterAllRegions: "All",
+    selectAllBtn: "Select all",
+    selectBindingOnlyBtn: "Binding laws only",
+    selectedFrameworksCountLabel: "selected",
+    caseStudiesSectionTitle: "Case Study & Empirical Evidence",
     caseStudiesSectionDesc: "Empirical failure modes and benchmark evaluation corpus",
     selectCasePrompt: "Select Case Study",
     dilemmaHeading: "Ethical Dilemma",
@@ -174,7 +196,18 @@ export const dictionary: Record<Language, Translations> = {
     architectureBadge: "Arquitectura Limpia / SOLID",
     skipToContent: "Saltar al contenido principal",
     languageToggle: "EN",
-    caseStudiesSectionTitle: "1. Caso de Estudio Linguistico",
+    step1Label: "1. Caso y Evidencia",
+    step2Label: "2. Decisión y Marcos",
+    step3Label: "3. Resultados y Auditoría",
+    stepReferenceLabel: "Legislación Global",
+    nextToDecisionBtn: "Continuar a Decisión y Marcos →",
+    backToCaseBtn: "← Volver al Caso",
+    adjustDecisionBtn: "← Ajustar Decisión o Marcos",
+    filterAllRegions: "Todos",
+    selectAllBtn: "Seleccionar todos",
+    selectBindingOnlyBtn: "Solo leyes vinculantes",
+    selectedFrameworksCountLabel: "seleccionados",
+    caseStudiesSectionTitle: "Caso de Estudio y Evidencia Empírica",
     caseStudiesSectionDesc: "Modos de fallo empiricos y corpus de evaluacion de referencia",
     selectCasePrompt: "Seleccionar Caso de Estudio",
     dilemmaHeading: "Dilema Etico",

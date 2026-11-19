@@ -2,6 +2,7 @@
 
 import { ApiService } from "../services/api.ts";
 import {
+  ActiveStep,
   AppState,
   CaseStudy,
   CaseStudySummary,
@@ -10,6 +11,7 @@ import {
   FrameworkInfo,
   Language,
   ReferenceFrameworkInfo,
+  RegionFilter,
 } from "../types/index.ts";
 
 export type Listener<T> = (state: T) => void;
@@ -102,6 +104,9 @@ export class Store<T> {
 
 const initialAppState: AppState = {
   language: "en",
+  activeStep: 1,
+  regionFilter: "ALL",
+  referenceRegionFilter: "ALL",
   cases: [],
   selectedCaseId: null,
   currentCase: null,
@@ -122,6 +127,36 @@ export const appStore = new Store<AppState>(initialAppState);
 export const actions = {
   setLanguage: (language: Language): void => {
     appStore.setState({ language });
+  },
+
+  setActiveStep: (activeStep: ActiveStep): void => {
+    appStore.setState({ activeStep });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  },
+
+  setRegionFilter: (regionFilter: RegionFilter): void => {
+    appStore.setState({ regionFilter });
+  },
+
+  setReferenceRegionFilter: (referenceRegionFilter: RegionFilter): void => {
+    appStore.setState({ referenceRegionFilter });
+  },
+
+  selectAllFrameworks: (): void => {
+    const all = appStore.getState().availableFrameworks.map((f) => f.id);
+    if (all.length > 0) {
+      appStore.setState({ selectedFrameworks: all });
+    }
+  },
+
+  selectBindingFrameworks: (): void => {
+    const binding = appStore
+      .getState()
+      .availableFrameworks.filter((f) => f.binding_level === "LEGALLY_BINDING")
+      .map((f) => f.id);
+    if (binding.length > 0) {
+      appStore.setState({ selectedFrameworks: binding });
+    }
   },
 
   setCaseList: (cases: CaseStudySummary[]): void => {
@@ -154,6 +189,7 @@ export const actions = {
       selectedCaseId: currentCase.id,
       selectedOptionId: firstOpt,
       latestImpact: null,
+      activeStep: 1,
       errorMessage: null,
       lastFailedOperation: null,
     });
@@ -187,10 +223,12 @@ export const actions = {
   setImpactResult: (impact: DecisionImpactResponse): void => {
     appStore.setState({
       latestImpact: impact,
+      activeStep: 3,
       isLoading: false,
       errorMessage: null,
       lastFailedOperation: null,
     });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   },
 
   setError: (errorMessage: string | null, failedOperation: FailedOperation | null = null): void => {
