@@ -1,39 +1,39 @@
 /* EN: AI Ethics Interactive Simulator - Modern Editorial Dark Theme (WCAG AA+) | ES: Simulador Interactivo de Etica en IA - Tema Oscuro Editorial Moderno (WCAG AA+) */
 
 :root {
-  /* EN: Slate & Obsidian Surface Palette | ES: Paleta de Superficies Pizarra y Obsidiana */
-  --bg-canvas: #0B1120;
-  --bg-pane: #111827;
-  --bg-surface: #1E293B;
-  --bg-surface-hover: #263549;
-  --bg-surface-active: #2E3F57;
+  /* EN: Sober Graphite Surface Palette | ES: Paleta Sobria de Superficies Grafito */
+  --bg-canvas: #111315;
+  --bg-pane: #181B20;
+  --bg-surface: #20242B;
+  --bg-surface-hover: #282D36;
+  --bg-surface-active: #303641;
 
-  /* EN: Crisp Borders | ES: Bordes Definidos */
-  --border-subtle: #1F2937;
-  --border-medium: #334155;
-  --border-strong: #475569;
-  --border-focus: #818CF8;
+  /* EN: Subtle Editorial Borders | ES: Bordes Editoriales Sutiles */
+  --border-subtle: #252A32;
+  --border-medium: #343B46;
+  --border-strong: #4A5362;
+  --border-focus: #9FB3C8;
 
   /* EN: High-Contrast WCAG AA+ Typography | ES: Tipografia de Alto Contraste WCAG AA+ */
-  --text-primary: #F8FAFC;
-  --text-secondary: #CBD5E1;
-  --text-muted: #94A3B8;
-  --text-inverse: #0B1120;
+  --text-primary: #F1F3F5;
+  --text-secondary: #C5CBD3;
+  --text-muted: #939CA8;
+  --text-inverse: #111315;
 
-  /* EN: Semantic Accents (Indigo, Emerald, Amber, Rose) | ES: Acentos Semanticos (Indigo, Esmeralda, Ambar, Rosa) */
-  --accent-primary: #4F46E5;
-  --accent-primary-hover: #4338CA;
-  --accent-primary-soft: rgba(99, 102, 241, 0.16);
-  --accent-primary-text: #C7D2FE;
+  /* EN: Muted Editorial Accents (Zero Neon) | ES: Acentos Editoriales Sobrios (Sin Neon) */
+  --accent-primary: #334E68;
+  --accent-primary-hover: #243B53;
+  --accent-primary-soft: rgba(51, 78, 104, 0.28);
+  --accent-primary-text: #D9E2EC;
 
-  --accent-critical: #FB7185;
-  --accent-critical-bg: rgba(244, 63, 94, 0.14);
-  --accent-warning: #FBBF24;
-  --accent-warning-bg: rgba(245, 158, 11, 0.14);
-  --accent-compliant: #34D399;
-  --accent-compliant-bg: rgba(16, 185, 129, 0.14);
-  --accent-info: #60A5FA;
-  --accent-info-bg: rgba(59, 130, 246, 0.14);
+  --accent-critical: #D48488;
+  --accent-critical-bg: rgba(180, 92, 98, 0.14);
+  --accent-warning: #CCA86E;
+  --accent-warning-bg: rgba(184, 146, 84, 0.14);
+  --accent-compliant: #82B097;
+  --accent-compliant-bg: rgba(102, 152, 124, 0.14);
+  --accent-info: #93ACC4;
+  --accent-info-bg: rgba(114, 144, 174, 0.14);
 
   /* EN: Spacing & Radius Tokens | ES: Tokens de Espaciado y Radio */
   --space-2xs: 4px;
@@ -111,8 +111,8 @@ main:focus-visible {
 /* EN: Global Header | ES: Cabecera Global */
 .app-header {
   min-height: var(--header-height);
-  background: rgba(17, 24, 39, 0.9);
-  backdrop-filter: blur(10px);
+  background: rgba(24, 27, 32, 0.94);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-subtle);
   position: sticky;
   top: 0;
@@ -280,7 +280,8 @@ main:focus-visible {
   font-family: var(--font-family-mono);
   font-size: 0.75rem;
   color: var(--accent-primary-text);
-  background: rgba(99, 102, 241, 0.2);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
   padding: 2px 7px;
   border-radius: var(--radius-sm);
   flex-shrink: 0;
@@ -422,7 +423,7 @@ main:focus-visible {
 
 .meta-chip-accent {
   background: var(--accent-primary-soft);
-  border-color: rgba(99, 102, 241, 0.45);
+  border-color: var(--accent-primary);
   color: var(--accent-primary-text);
   text-transform: uppercase;
 }
@@ -430,7 +431,7 @@ main:focus-visible {
 /* EN: Ethical Dilemma Callout | ES: Cuadro Destacado de Dilema Etico */
 .dilemma-callout {
   background: var(--accent-critical-bg);
-  border: 1px solid rgba(244, 63, 94, 0.35);
+  border: 1px solid rgba(180, 92, 98, 0.35);
   border-left: 4px solid var(--accent-critical);
   border-radius: var(--radius-md);
   padding: var(--space-lg);
@@ -592,7 +593,7 @@ main:focus-visible {
 }
 
 .data-table tr.disparity-row {
-  background: rgba(244, 63, 94, 0.08);
+  background: rgba(180, 92, 98, 0.08);
 }
 
 .sample-text {

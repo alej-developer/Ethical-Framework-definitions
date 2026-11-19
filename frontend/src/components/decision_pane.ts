@@ -1,5 +1,12 @@
 /** EN: Steps 2, 3, and Global Reference Legislation view component with compact framework filtering, surgical rationale editing, and detailed per-framework audit results. | ES: Componente de vistas para los Pasos 2, 3 y Legislacion Global de Consulta con filtrado compacto de marcos, edicion quirurgica de justificacion y auditoria detallada por marco. */
 
+import {
+  localizeCaseStudy,
+  localizeDimension,
+  localizeFrameworkInfo,
+  localizeReferenceFramework,
+  localizeSeverity,
+} from "../i18n/content_es.ts";
 import { getTranslation, Translations } from "../i18n/translations.ts";
 import { actions, appStore } from "../state/store.ts";
 import {
@@ -156,20 +163,23 @@ export class DecisionPaneComponent {
       language: lang,
     } = slice;
 
+    const localizedCase = currentCase ? localizeCaseStudy(currentCase, lang) : null;
+    const localizedFrameworks = availableFrameworks.map((f) => localizeFrameworkInfo(f, lang));
+
     const isRationaleValid = userRationale.trim().length >= 10;
-    const canSubmit = Boolean(currentCase && selectedOptionId && isRationaleValid && !isLoading);
+    const canSubmit = Boolean(localizedCase && selectedOptionId && isRationaleValid && !isLoading);
 
     const visibleFrameworks =
       regionFilter === "ALL"
-        ? availableFrameworks
-        : availableFrameworks.filter((f) => f.region === regionFilter);
+        ? localizedFrameworks
+        : localizedFrameworks.filter((f) => f.region === regionFilter);
 
     this.container.innerHTML = `
       <section class="surface-card ${isLoading ? "is-loading" : ""}" aria-busy="${isLoading ? "true" : "false"}">
         ${this.renderErrorAlert(errorMessage, isLoading, lang)}
 
         ${
-          !currentCase
+          !localizedCase
             ? `
           <div class="empty-state">
             <p class="empty-state-title">${getTranslation("emptyStateTitle", lang)}</p>
@@ -186,7 +196,7 @@ export class DecisionPaneComponent {
           <fieldset class="section-block decision-fieldset">
             <legend class="section-heading">${getTranslation("decisionTreeHeading", lang)}</legend>
             <div class="decision-tree-group" role="radiogroup" aria-label="${escapeHtml(getTranslation("decisionTreeHeading", lang))}">
-              ${currentCase.decision_options
+              ${localizedCase.decision_options
                 .map(
                   (opt) => `
                 <label
@@ -212,7 +222,7 @@ export class DecisionPaneComponent {
                         .map(([dim, val]) => {
                           const sign = val > 0 ? "+" : "";
                           const cls = val > 0 ? "positive" : val < 0 ? "negative" : "neutral";
-                          return `<span class="modifier-chip ${cls}">${escapeHtml(dim)} ${sign}${val.toFixed(2)}</span>`;
+                          return `<span class="modifier-chip ${cls}">${escapeHtml(localizeDimension(dim, lang))} ${sign}${val.toFixed(2)}</span>`;
                         })
                         .join("")}
                     </div>
@@ -431,10 +441,11 @@ export class DecisionPaneComponent {
 
   private renderReferenceView(slice: DecisionPaneSlice): void {
     const { referenceFrameworks, referenceRegionFilter, language: lang } = slice;
+    const localizedRefs = referenceFrameworks.map((item) => localizeReferenceFramework(item, lang));
     const filtered =
       referenceRegionFilter === "ALL"
-        ? referenceFrameworks
-        : referenceFrameworks.filter((item) => item.region === referenceRegionFilter);
+        ? localizedRefs
+        : localizedRefs.filter((item) => item.region === referenceRegionFilter);
 
     this.container.innerHTML = `
       <section class="surface-card">
@@ -492,7 +503,8 @@ export class DecisionPaneComponent {
     available: FrameworkInfo[],
     lang: Language,
   ): string {
-    const info = available.find((f) => f.id === fa.framework);
+    const rawInfo = available.find((f) => f.id === fa.framework);
+    const info = rawInfo ? localizeFrameworkInfo(rawInfo, lang) : undefined;
     const displayName = info ? info.name : fa.framework.replace(/_/g, " ");
     const regionLabel = fa.region ? getTranslation(REGION_LABEL[fa.region], lang) : null;
     const bindingLabel = getTranslation(BINDING_LABEL[fa.binding_level], lang);
@@ -531,7 +543,7 @@ export class DecisionPaneComponent {
             .map(
               (f) => `
             <li class="framework-finding-item">
-              <span class="status-badge ${f.severity === "CRITICAL" || f.severity === "HIGH" ? "mismatch" : "match"}">${escapeHtml(f.severity)}</span>
+              <span class="status-badge ${f.severity === "CRITICAL" || f.severity === "HIGH" ? "mismatch" : "match"}">${escapeHtml(localizeSeverity(f.severity, lang))}</span>
               <strong>${escapeHtml(f.category)}:</strong>
               <span>${escapeHtml(f.message)}</span>
             </li>`,
