@@ -7,10 +7,12 @@ import { ActiveStep, CaseStudySummary, Language } from "../types/index.ts";
 import { escapeHtml } from "../utils/escape_html.ts";
 import { CasePaneComponent } from "./case_pane.ts";
 import { DecisionPaneComponent } from "./decision_pane.ts";
+import { WorldMapDashboardComponent } from "./world_map_dashboard.ts";
 
 export class SplitPaneComponent {
   private container: HTMLElement;
   private navRoot!: HTMLElement;
+  private mapRoot!: HTMLElement;
   private step1Root!: HTMLElement;
   private step23Root!: HTMLElement;
   private pendingTabFocusId: string | null = null;
@@ -28,15 +30,18 @@ export class SplitPaneComponent {
     this.container.innerHTML = `
       <div class="workspace-shell">
         <div id="workspace-nav-root"></div>
+        <div id="world-map-pane-root" class="step-panel"></div>
         <div id="left-case-pane-root" class="step-panel"></div>
         <div id="right-decision-pane-root" class="step-panel"></div>
       </div>
     `;
 
     this.navRoot = document.getElementById("workspace-nav-root") as HTMLElement;
+    this.mapRoot = document.getElementById("world-map-pane-root") as HTMLElement;
     this.step1Root = document.getElementById("left-case-pane-root") as HTMLElement;
     this.step23Root = document.getElementById("right-decision-pane-root") as HTMLElement;
 
+    new WorldMapDashboardComponent("world-map-pane-root");
     new CasePaneComponent("left-case-pane-root");
     new DecisionPaneComponent("right-decision-pane-root");
 
@@ -66,9 +71,9 @@ export class SplitPaneComponent {
   }
 
   private toggleStepVisibility(activeStep: ActiveStep): void {
-    const showStep1 = activeStep === 1;
-    this.step1Root.hidden = !showStep1;
-    this.step23Root.hidden = showStep1;
+    this.mapRoot.hidden = activeStep !== "map";
+    this.step1Root.hidden = activeStep !== 1;
+    this.step23Root.hidden = activeStep === "map" || activeStep === 1;
   }
 
   private renderNavigation(
@@ -85,8 +90,9 @@ export class SplitPaneComponent {
       this.navRoot.querySelector(".case-tabs-nav")?.contains(document.activeElement),
     );
 
+    const showCaseSwitcher = activeStep === 1 || activeStep === 2 || activeStep === 3;
     const caseTabsHtml =
-      cases.length > 0
+      showCaseSwitcher && cases.length > 0
         ? `
       <div class="case-switcher-bar">
         <span class="case-switcher-label">${getTranslation("selectCasePrompt", lang)}</span>
@@ -120,9 +126,17 @@ export class SplitPaneComponent {
 
     this.navRoot.innerHTML = `
       <div class="workspace-controls">
-        ${caseTabsHtml}
-        <nav class="stepper-nav" aria-label="Simulation Steps">
+        <nav class="stepper-nav" aria-label="Dashboard Navigation">
           <div class="stepper-group">
+            <button
+              type="button"
+              class="step-pill ${activeStep === "map" ? "active" : ""}"
+              data-step="map"
+              aria-current="${activeStep === "map" ? "page" : "false"}"
+            >
+              ${getTranslation("stepMapLabel", lang)}
+            </button>
+            <span class="stepper-sep" aria-hidden="true">|</span>
             <button
               type="button"
               class="step-pill ${activeStep === 1 ? "active" : ""}"
@@ -165,6 +179,7 @@ export class SplitPaneComponent {
               : ""
           }
         </nav>
+        ${caseTabsHtml}
       </div>
     `;
 
@@ -211,7 +226,8 @@ export class SplitPaneComponent {
     this.navRoot.querySelectorAll<HTMLButtonElement>(".step-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
         const raw = btn.getAttribute("data-step");
-        if (raw === "1") actions.setActiveStep(1);
+        if (raw === "map") actions.setActiveStep("map");
+        else if (raw === "1") actions.setActiveStep(1);
         else if (raw === "2") actions.setActiveStep(2);
         else if (raw === "3") actions.setActiveStep(3);
         else if (raw === "reference") actions.setActiveStep("reference");

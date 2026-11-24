@@ -186,12 +186,13 @@ export type FailedOperation =
       frameworks: string[];
     };
 
-export type ActiveStep = 1 | 2 | 3 | "reference";
+export type ActiveStep = "map" | 1 | 2 | 3 | "reference";
 export type RegionFilter = "ALL" | FrameworkRegion;
 
 export interface AppState {
   language: Language;
   activeStep: ActiveStep;
+  selectedMapTerritory: string | null;
   regionFilter: RegionFilter;
   referenceRegionFilter: RegionFilter;
   cases: CaseStudySummary[];

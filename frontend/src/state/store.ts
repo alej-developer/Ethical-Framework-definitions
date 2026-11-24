@@ -104,7 +104,8 @@ export class Store<T> {
 
 const initialAppState: AppState = {
   language: "en",
-  activeStep: 1,
+  activeStep: "map",
+  selectedMapTerritory: null,
   regionFilter: "ALL",
   referenceRegionFilter: "ALL",
   cases: [],
@@ -131,6 +132,20 @@ export const actions = {
 
   setActiveStep: (activeStep: ActiveStep): void => {
     appStore.setState({ activeStep });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  },
+
+  setSelectedMapTerritory: (selectedMapTerritory: string | null): void => {
+    appStore.setState({ selectedMapTerritory });
+  },
+
+  openSimulatorWithFramework: (frameworkId: string): void => {
+    const current = appStore.getState().selectedFrameworks;
+    const next = current.includes(frameworkId) ? current : [...current, frameworkId];
+    appStore.setState({
+      selectedFrameworks: next,
+      activeStep: 2,
+    });
     window.scrollTo({ top: 0, behavior: "smooth" });
   },
 
@@ -184,12 +199,14 @@ export const actions = {
   setCurrentCase: (currentCase: CaseStudy): void => {
     // EN: Auto-select first decision option if available | ES: Seleccionar automaticamente la primera opcion de decision si esta disponible
     const firstOpt = currentCase.decision_options.length > 0 ? currentCase.decision_options[0].id : null;
+    const currentStep = appStore.getState().activeStep;
+    const nextStep: ActiveStep = currentStep === "map" || currentStep === "reference" ? currentStep : 1;
     appStore.setState({
       currentCase,
       selectedCaseId: currentCase.id,
       selectedOptionId: firstOpt,
       latestImpact: null,
-      activeStep: 1,
+      activeStep: nextStep,
       errorMessage: null,
       lastFailedOperation: null,
     });
