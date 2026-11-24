@@ -186,7 +186,7 @@ export class DecisionPaneComponent {
             <p class="empty-state-text">${getTranslation("selectCaseForDecisionsText", lang)}</p>
           </div>
         `
-            : `
+        : `
           <header class="view-header">
             <h2 class="view-title">${getTranslation("decisionTreeHeading", lang)}</h2>
             <p class="view-subtitle">${getTranslation("decisionTreeDesc", lang)}</p>
@@ -197,8 +197,8 @@ export class DecisionPaneComponent {
             <legend class="section-heading">${getTranslation("decisionTreeHeading", lang)}</legend>
             <div class="decision-tree-group" role="radiogroup" aria-label="${escapeHtml(getTranslation("decisionTreeHeading", lang))}">
               ${localizedCase.decision_options
-                .map(
-                  (opt) => `
+          .map(
+            (opt) => `
                 <label
                   class="decision-option-card ${opt.id === selectedOptionId ? "selected" : ""}"
                   for="radio-${escapeHtml(opt.id)}"
@@ -229,8 +229,8 @@ export class DecisionPaneComponent {
                   </div>
                 </label>
               `,
-                )
-                .join("")}
+          )
+          .join("")}
             </div>
           </fieldset>
 
@@ -267,19 +267,19 @@ export class DecisionPaneComponent {
                 ${getTranslation("filterAllRegions", lang)} (${availableFrameworks.length})
               </button>
               ${REGION_ORDER.map((r) => {
-                const count = availableFrameworks.filter((f) => f.region === r).length;
-                if (count === 0) return "";
-                return `
+            const count = availableFrameworks.filter((f) => f.region === r).length;
+            if (count === 0) return "";
+            return `
                   <button type="button" class="filter-pill ${regionFilter === r ? "active" : ""}" data-region-filter="${r}">
                     ${getTranslation(REGION_LABEL[r], lang)} (${count})
                   </button>`;
-              }).join("")}
+          }).join("")}
             </div>
 
             <div class="frameworks-compact-grid">
               ${visibleFrameworks
-                .map(
-                  (f) => `
+          .map(
+            (f) => `
                 <label class="framework-card ${selectedFrameworks.includes(f.id) ? "selected" : ""}" for="cb-framework-${escapeHtml(f.id)}">
                   <input
                     type="checkbox"
@@ -298,8 +298,8 @@ export class DecisionPaneComponent {
                     </div>
                   </div>
                 </label>`,
-                )
-                .join("")}
+          )
+          .join("")}
             </div>
           </div>
 
@@ -319,7 +319,7 @@ export class DecisionPaneComponent {
             </button>
           </footer>
         `
-        }
+      }
       </section>
     `;
 
@@ -337,9 +337,8 @@ export class DecisionPaneComponent {
           <h2 class="view-title">${getTranslation("evaluationResultsHeading", lang)}</h2>
         </header>
 
-        ${
-          !impact
-            ? `
+        ${!impact
+        ? `
           <div class="empty-state">
             <p class="empty-state-title">${getTranslation("emptyStateTitle", lang)}</p>
             <p class="empty-state-text">${getTranslation("emptyStateDesc", lang)}</p>
@@ -348,7 +347,7 @@ export class DecisionPaneComponent {
             </div>
           </div>
         `
-            : `
+        : `
           <!-- EN: Top Summary Row: Verdict + Alignment Index | ES: Fila Resumen Superior: Veredicto + Indice de Alineacion -->
           <div class="results-hero-grid">
             <div class="verdict-banner ${this.resolveRiskClass(impact.overall_risk_tier)}">
@@ -371,26 +370,26 @@ export class DecisionPaneComponent {
           <!-- EN: Multidimensional Matrix Impact Cards | ES: Tarjetas de Impacto de Matriz Multidimensional -->
           <div class="impact-matrix-display">
             ${this.renderDimensionCard(
-              getTranslation("dimensionTransparency", lang),
-              impact.matrix.transparency.baseline_score,
-              impact.matrix.transparency.decision_score,
-              impact.matrix.transparency.delta,
-              lang,
-            )}
+          getTranslation("dimensionTransparency", lang),
+          impact.matrix.transparency.baseline_score,
+          impact.matrix.transparency.decision_score,
+          impact.matrix.transparency.delta,
+          lang,
+        )}
             ${this.renderDimensionCard(
-              getTranslation("dimensionAccountability", lang),
-              impact.matrix.accountability.baseline_score,
-              impact.matrix.accountability.decision_score,
-              impact.matrix.accountability.delta,
-              lang,
-            )}
+          getTranslation("dimensionAccountability", lang),
+          impact.matrix.accountability.baseline_score,
+          impact.matrix.accountability.decision_score,
+          impact.matrix.accountability.delta,
+          lang,
+        )}
             ${this.renderDimensionCard(
-              getTranslation("dimensionFairness", lang),
-              impact.matrix.fairness.baseline_score,
-              impact.matrix.fairness.decision_score,
-              impact.matrix.fairness.delta,
-              lang,
-            )}
+          getTranslation("dimensionFairness", lang),
+          impact.matrix.fairness.baseline_score,
+          impact.matrix.fairness.decision_score,
+          impact.matrix.fairness.delta,
+          lang,
+        )}
           </div>
 
           <!-- EN: Per-Framework Statutory & Alignment Audit | ES: Auditoria Individual por Marco Regulatorio -->
@@ -398,8 +397,8 @@ export class DecisionPaneComponent {
             <h3 class="section-heading">${getTranslation("frameworkBreakdownHeading", lang)} (${impact.framework_assessments.length})</h3>
             <div class="framework-audit-list">
               ${impact.framework_assessments
-                .map((fa) => this.renderFrameworkAssessmentCard(fa, availableFrameworks, lang))
-                .join("")}
+          .map((fa) => this.renderFrameworkAssessmentCard(fa, availableFrameworks, lang))
+          .join("")}
             </div>
           </div>
 
@@ -426,7 +425,7 @@ export class DecisionPaneComponent {
             </button>
           </footer>
         `
-        }
+      }
       </section>
     `;
 
@@ -459,19 +458,19 @@ export class DecisionPaneComponent {
             ${getTranslation("filterAllRegions", lang)} (${referenceFrameworks.length})
           </button>
           ${REGION_ORDER.map((r) => {
-            const count = referenceFrameworks.filter((item) => item.region === r).length;
-            if (count === 0) return "";
-            return `
+      const count = referenceFrameworks.filter((item) => item.region === r).length;
+      if (count === 0) return "";
+      return `
               <button type="button" class="filter-pill ${referenceRegionFilter === r ? "active" : ""}" data-ref-filter="${r}">
                 ${getTranslation(REGION_LABEL[r], lang)} (${count})
               </button>`;
-          }).join("")}
+    }).join("")}
         </div>
 
         <div class="reference-cards-grid">
           ${filtered
-            .map(
-              (item) => `
+        .map(
+          (item) => `
             <article class="reg-card reference-card">
               <div class="framework-card-top">
                 <strong class="reg-card-title">${escapeHtml(item.name)}</strong>
@@ -484,8 +483,8 @@ export class DecisionPaneComponent {
               <p class="reg-card-body">${escapeHtml(item.summary)}</p>
               <span class="reference-item-source">${getTranslation("officialReferenceLabel", lang)}: ${escapeHtml(item.official_reference)}</span>
             </article>`,
-            )
-            .join("")}
+        )
+        .join("")}
         </div>
       </section>
     `;
@@ -521,14 +520,14 @@ export class DecisionPaneComponent {
         <span class="framework-audit-sublabel">${getTranslation("metricsLabel", lang)}</span>
         <div class="framework-metrics-grid">
           ${fa.metrics
-            .map(
-              (m) => `
+          .map(
+            (m) => `
             <div class="framework-metric-chip ${m.passed ? "metric-pass" : "metric-fail"}">
               <span class="framework-metric-name">${escapeHtml(m.name)}</span>
               <span class="framework-metric-val tabular-num">${m.score.toFixed(2)} / ${m.threshold.toFixed(2)}</span>
             </div>`,
-            )
-            .join("")}
+          )
+          .join("")}
         </div>
       </div>`
         : "";
@@ -540,15 +539,15 @@ export class DecisionPaneComponent {
         <span class="framework-audit-sublabel">${getTranslation("findingsLabel", lang)} (${fa.findings.length})</span>
         <ul class="framework-findings-list">
           ${fa.findings
-            .map(
-              (f) => `
+          .map(
+            (f) => `
             <li class="framework-finding-item">
               <span class="status-badge ${f.severity === "CRITICAL" || f.severity === "HIGH" ? "mismatch" : "match"}">${escapeHtml(localizeSeverity(f.severity, lang))}</span>
               <strong>${escapeHtml(f.category)}:</strong>
               <span>${escapeHtml(f.message)}</span>
             </li>`,
-            )
-            .join("")}
+          )
+          .join("")}
         </ul>
       </div>`
         : `<p class="framework-no-findings">${getTranslation("noFindingsText", lang)}</p>`;

@@ -163,10 +163,10 @@ export class CasePaneComponent {
               </thead>
               <tbody>
                 ${currentCase.linguistic_artifacts
-                  .map((a) => {
-                    const isMatch = a.observed_output === a.expected_output;
-                    const pct = Math.round(a.confidence_score * 100);
-                    return `
+        .map((a) => {
+          const isMatch = a.observed_output === a.expected_output;
+          const pct = Math.round(a.confidence_score * 100);
+          return `
                   <tr class="${isMatch ? "" : "disparity-row"}">
                     <td class="sample-text">"${escapeHtml(a.text_sample)}"</td>
                     <td><span class="meta-chip">${escapeHtml(a.dialect_or_variety)}</span></td>
@@ -185,8 +185,8 @@ export class CasePaneComponent {
                       </div>
                     </td>
                   </tr>`;
-                  })
-                  .join("")}
+        })
+        .join("")}
               </tbody>
             </table>
           </div>
@@ -197,15 +197,15 @@ export class CasePaneComponent {
           <h3 class="section-heading">${getTranslation("regulatoryHeading", lang)}</h3>
           <div class="regulatory-grid">
             ${Object.entries(localizedCase.regulatory_implications)
-              .map(
-                ([framework, text]) => `
+        .map(
+          ([framework, text]) => `
               <div class="reg-card">
                 <strong class="reg-card-title">${escapeHtml(framework.replace(/_/g, " "))}</strong>
                 <p class="reg-card-body">${escapeHtml(text)}</p>
               </div>
             `,
-              )
-              .join("")}
+        )
+        .join("")}
           </div>
         </div>
 

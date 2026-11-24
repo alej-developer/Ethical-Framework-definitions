@@ -1361,8 +1361,220 @@ main:focus-visible {
   margin-top: var(--space-lg);
 }
 
+/* EN: World AI Legislation Map Dashboard (Entry Screen) | ES: Dashboard de Mapa Mundial de Legislacion en IA (Pantalla de Entrada) */
+.world-hero-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.kpi-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kpi-card.kpi-binding {
+  border-top: 3px solid var(--accent-critical);
+}
+
+.kpi-card.kpi-proposed {
+  border-top: 3px solid var(--accent-warning);
+}
+
+.kpi-card.kpi-voluntary {
+  border-top: 3px solid var(--accent-info);
+}
+
+.kpi-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.kpi-value {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.world-map-card {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.world-map-toolbar,
+.world-map-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.world-legend {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  display: inline-block;
+}
+
+.swatch-binding {
+  background: rgba(180, 92, 98, 0.55);
+  border-color: var(--accent-critical);
+}
+
+.swatch-proposed {
+  background: rgba(184, 146, 84, 0.55);
+  border-color: var(--accent-warning);
+}
+
+.swatch-voluntary {
+  background: rgba(114, 144, 174, 0.55);
+  border-color: var(--accent-info);
+}
+
+.swatch-empty {
+  background: var(--bg-surface);
+}
+
+.world-svg-stage {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.world-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.world-backdrop-path {
+  fill: #1A1E24;
+  stroke: #2A303A;
+  stroke-width: 1;
+}
+
+.world-territory-group {
+  cursor: pointer;
+}
+
+.world-territory-group:focus-visible {
+  outline: none;
+}
+
+.world-territory-group:focus-visible .world-country-path {
+  stroke: var(--text-primary);
+  stroke-width: 2.4;
+}
+
+.world-country-path {
+  stroke-width: 1.2;
+  transition: fill 0.15s ease, stroke 0.15s ease, opacity 0.15s ease;
+}
+
+.world-country-legally_binding {
+  fill: rgba(180, 92, 98, 0.48);
+  stroke: var(--accent-critical);
+}
+
+.world-country-proposed_legislation {
+  fill: rgba(184, 146, 84, 0.45);
+  stroke: var(--accent-warning);
+}
+
+.world-country-voluntary_standard {
+  fill: rgba(114, 144, 174, 0.45);
+  stroke: var(--accent-info);
+}
+
+.world-country-empty {
+  fill: var(--bg-surface);
+  stroke: var(--border-medium);
+}
+
+.world-territory-group:hover .world-country-path {
+  filter: brightness(1.22);
+}
+
+.world-country-path.selected {
+  stroke: var(--text-primary);
+  stroke-width: 2.4;
+  filter: brightness(1.28);
+}
+
+.world-country-code {
+  font-family: var(--font-family-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  fill: var(--text-primary);
+  pointer-events: none;
+  user-select: none;
+}
+
+.world-map-hint {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.intl-strip-btn.active {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--text-primary);
+}
+
+.world-laws-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.world-law-action {
+  margin-top: var(--space-xs);
+}
+
 /* EN: Responsive Breakpoints (Tablet & Mobile) | ES: Puntos de Ruptura Responsivos */
 @media (max-width: 900px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .world-laws-grid {
+    grid-template-columns: 1fr;
+  }
   .header-container {
     padding: 0 var(--space-md);
     flex-wrap: wrap;

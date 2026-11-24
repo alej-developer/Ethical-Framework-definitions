@@ -8,10 +8,28 @@ export interface Translations {
   architectureBadge: string;
   skipToContent: string;
   languageToggle: string;
+  stepMapLabel: string;
   step1Label: string;
   step2Label: string;
   step3Label: string;
   stepReferenceLabel: string;
+  mapDashboardTitle: string;
+  mapDashboardSubtitle: string;
+  startSimulatorBtn: string;
+  kpiTotalFrameworks: string;
+  kpiBindingLaws: string;
+  kpiProposedBills: string;
+  kpiVoluntaryStandards: string;
+  mapLegendBinding: string;
+  mapLegendProposed: string;
+  mapLegendVoluntary: string;
+  mapLegendUncovered: string;
+  mapHintSelect: string;
+  mapClearSelection: string;
+  executableBadge: string;
+  referenceBadge: string;
+  simulateWithFrameworkBtn: string;
+  internationalInstrumentsLabel: string;
   nextToDecisionBtn: string;
   backToCaseBtn: string;
   adjustDecisionBtn: string;
@@ -103,10 +121,28 @@ export const dictionary: Record<Language, Translations> = {
     architectureBadge: "Clean Architecture / SOLID",
     skipToContent: "Skip to main content",
     languageToggle: "ES",
+    stepMapLabel: "Global Map",
     step1Label: "1. Case & Evidence",
     step2Label: "2. Decision & Frameworks",
     step3Label: "3. Results & Audit",
     stepReferenceLabel: "Global Legislation",
+    mapDashboardTitle: "Global AI Legislation Atlas",
+    mapDashboardSubtitle: "Explore active AI laws, proposed bills, and international standards worldwide before launching the ethics simulator.",
+    startSimulatorBtn: "Open Case Simulator →",
+    kpiTotalFrameworks: "Documented Frameworks",
+    kpiBindingLaws: "Binding Laws",
+    kpiProposedBills: "Proposed Bills",
+    kpiVoluntaryStandards: "Voluntary & Intl.",
+    mapLegendBinding: "Binding Law",
+    mapLegendProposed: "Proposed Bill",
+    mapLegendVoluntary: "Voluntary / Strategy",
+    mapLegendUncovered: "Not in catalogue",
+    mapHintSelect: "Select any highlighted country or international strip on the map to inspect its active AI legislation.",
+    mapClearSelection: "Show all territories",
+    executableBadge: "Simulator Evaluator",
+    referenceBadge: "Consultation",
+    simulateWithFrameworkBtn: "Evaluate in simulator →",
+    internationalInstrumentsLabel: "International & Continental Instruments",
     nextToDecisionBtn: "Continue to Decision & Frameworks →",
     backToCaseBtn: "← Back to Case Study",
     adjustDecisionBtn: "← Adjust Decision or Frameworks",
@@ -196,10 +232,28 @@ export const dictionary: Record<Language, Translations> = {
     architectureBadge: "Arquitectura Limpia / SOLID",
     skipToContent: "Saltar al contenido principal",
     languageToggle: "EN",
+    stepMapLabel: "Mapa Mundial",
     step1Label: "1. Caso y Evidencia",
     step2Label: "2. Decisión y Marcos",
     step3Label: "3. Resultados y Auditoría",
     stepReferenceLabel: "Legislación Global",
+    mapDashboardTitle: "Atlas Global de Legislación en IA",
+    mapDashboardSubtitle: "Explora leyes vigentes, proyectos de ley y estándares internacionales en todo el mundo antes de iniciar el simulador ético.",
+    startSimulatorBtn: "Iniciar Simulador de Casos →",
+    kpiTotalFrameworks: "Marcos Documentados",
+    kpiBindingLaws: "Leyes Vinculantes",
+    kpiProposedBills: "Proyectos de Ley",
+    kpiVoluntaryStandards: "Voluntarios e Internac.",
+    mapLegendBinding: "Ley Vinculante",
+    mapLegendProposed: "Proyecto de Ley",
+    mapLegendVoluntary: "Voluntario / Estrategia",
+    mapLegendUncovered: "Sin catálogo",
+    mapHintSelect: "Selecciona cualquier país resaltado o la franja internacional en el mapa para consultar su legislación de IA.",
+    mapClearSelection: "Ver todos los territorios",
+    executableBadge: "Evaluable en Simulador",
+    referenceBadge: "Solo Consulta",
+    simulateWithFrameworkBtn: "Evaluar en simulador →",
+    internationalInstrumentsLabel: "Tratados Internacionales y Estrategias Continentales",
     nextToDecisionBtn: "Continuar a Decisión y Marcos →",
     backToCaseBtn: "← Volver al Caso",
     adjustDecisionBtn: "← Ajustar Decisión o Marcos",
