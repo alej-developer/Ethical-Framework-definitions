@@ -138,6 +138,7 @@ FRAMEWORK_CATALOGUE: dict[FrameworkType, dict[str, Any]] = {
         "jurisdiction": "European Union",
         "region": FrameworkRegion.EUROPE.value,
         "binding_level": BindingLevel.LEGALLY_BINDING.value,
+        "document_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
         "focus_areas": [
             "Prohibited AI practices",
             "High-risk computational linguistics (Annex III)",
@@ -150,6 +151,7 @@ FRAMEWORK_CATALOGUE: dict[FrameworkType, dict[str, Any]] = {
         "jurisdiction": "United Kingdom",
         "region": FrameworkRegion.EUROPE.value,
         "binding_level": BindingLevel.VOLUNTARY_STANDARD.value,
+        "document_url": "https://www.gov.uk/government/publications/ai-regulation-a-pro-innovation-approach",
         "focus_areas": [
             "Safety, security & robustness",
             "Appropriate transparency & explainability",
@@ -163,6 +165,7 @@ FRAMEWORK_CATALOGUE: dict[FrameworkType, dict[str, Any]] = {
         "jurisdiction": "Council of Europe (International Treaty)",
         "region": FrameworkRegion.EUROPE.value,
         "binding_level": BindingLevel.LEGALLY_BINDING.value,
+        "document_url": "https://www.coe.int/en/web/conventions/full-list?module=treaty-detail&treatynum=225",
         "focus_areas": [
             "Human rights, democracy & rule of law",
             "Equality & non-discrimination (Article 10)",
@@ -175,6 +178,7 @@ FRAMEWORK_CATALOGUE: dict[FrameworkType, dict[str, Any]] = {
         "jurisdiction": "United States",
         "region": FrameworkRegion.AMERICAS.value,
         "binding_level": BindingLevel.VOLUNTARY_STANDARD.value,
+        "document_url": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
         "focus_areas": [
             "GOVERN, MAP, MEASURE and MANAGE functions",
             "Validity, reliability & safety",
@@ -187,6 +191,7 @@ FRAMEWORK_CATALOGUE: dict[FrameworkType, dict[str, Any]] = {
         "jurisdiction": "United States (Colorado)",
         "region": FrameworkRegion.AMERICAS.value,
         "binding_level": BindingLevel.LEGALLY_BINDING.value,
+        "document_url": "https://leg.colorado.gov/bills/sb24-205",
         "focus_areas": [
             "Duty of reasonable care against algorithmic discrimination",
             "Consequential decisions (employment, healthcare, legal)",
@@ -199,6 +204,7 @@ FRAMEWORK_CATALOGUE: dict[FrameworkType, dict[str, Any]] = {
         "jurisdiction": "Brazil",
         "region": FrameworkRegion.AMERICAS.value,
         "binding_level": BindingLevel.PROPOSED_LEGISLATION.value,
+        "document_url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/157233",
         "focus_areas": [
             "Excessive-risk prohibitions",
             "High-risk classification",
@@ -211,6 +217,7 @@ FRAMEWORK_CATALOGUE: dict[FrameworkType, dict[str, Any]] = {
         "jurisdiction": "Peru",
         "region": FrameworkRegion.AMERICAS.value,
         "binding_level": BindingLevel.LEGALLY_BINDING.value,
+        "document_url": "https://busquedas.elperuano.pe/dispositivo/NL/2192926-1",
         "focus_areas": [
             "Risk-based AI governance",
             "Fundamental rights & non-discrimination",
@@ -223,6 +230,7 @@ FRAMEWORK_CATALOGUE: dict[FrameworkType, dict[str, Any]] = {
         "jurisdiction": "Republic of Korea",
         "region": FrameworkRegion.ASIA_PACIFIC.value,
         "binding_level": BindingLevel.LEGALLY_BINDING.value,
+        "document_url": "https://www.law.go.kr/LSW/eng/engMain.do",
         "focus_areas": [
             "AI use notice & generative content labeling",
             "Explanation of high-impact outcomes",
@@ -235,6 +243,7 @@ FRAMEWORK_CATALOGUE: dict[FrameworkType, dict[str, Any]] = {
         "jurisdiction": "People's Republic of China",
         "region": FrameworkRegion.ASIA_PACIFIC.value,
         "binding_level": BindingLevel.LEGALLY_BINDING.value,
+        "document_url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
         "focus_areas": [
             "Synthetic content labeling",
             "Lawful training data",
@@ -247,6 +256,7 @@ FRAMEWORK_CATALOGUE: dict[FrameworkType, dict[str, Any]] = {
         "jurisdiction": "Japan",
         "region": FrameworkRegion.ASIA_PACIFIC.value,
         "binding_level": BindingLevel.VOLUNTARY_STANDARD.value,
+        "document_url": "https://www.meti.go.jp/english/press/2024/0419_001.html",
         "focus_areas": [
             "Human-centricity & safety",
             "Fairness",
@@ -259,6 +269,7 @@ FRAMEWORK_CATALOGUE: dict[FrameworkType, dict[str, Any]] = {
         "jurisdiction": "Singapore",
         "region": FrameworkRegion.ASIA_PACIFIC.value,
         "binding_level": BindingLevel.VOLUNTARY_STANDARD.value,
+        "document_url": "https://www.pdpc.gov.sg/help-and-resources/2020/01/model-ai-governance-framework",
         "focus_areas": [
             "Internal governance",
             "Human involvement proportionate to risk",
@@ -271,6 +282,7 @@ FRAMEWORK_CATALOGUE: dict[FrameworkType, dict[str, Any]] = {
         "jurisdiction": "India",
         "region": FrameworkRegion.ASIA_PACIFIC.value,
         "binding_level": BindingLevel.LEGALLY_BINDING.value,
+        "document_url": "https://www.meity.gov.in/data-protection-framework",
         "focus_areas": [
             "Lawful consent & notice",
             "Data accuracy for automated decisions",
@@ -282,6 +294,7 @@ FRAMEWORK_CATALOGUE: dict[FrameworkType, dict[str, Any]] = {
         "jurisdiction": "African Union",
         "region": FrameworkRegion.AFRICA.value,
         "binding_level": BindingLevel.VOLUNTARY_STANDARD.value,
+        "document_url": "https://au.int/en/documents/20240809/continental-artificial-intelligence-strategy",
         "focus_areas": [
             "Linguistic & cultural inclusion for underrepresented varieties",
             "Data sovereignty & Malabo Convention alignment",
@@ -294,6 +307,7 @@ FRAMEWORK_CATALOGUE: dict[FrameworkType, dict[str, Any]] = {
         "jurisdiction": "International",
         "region": FrameworkRegion.INTERNATIONAL.value,
         "binding_level": BindingLevel.VOLUNTARY_STANDARD.value,
+        "document_url": "https://standards.ieee.org/ieee/7000/6781/",
         "focus_areas": [
             "Ethical value-driven system design",
             "Stakeholder well-being and harm avoidance",
@@ -306,6 +320,7 @@ FRAMEWORK_CATALOGUE: dict[FrameworkType, dict[str, Any]] = {
         "jurisdiction": "International (ISO/IEC)",
         "region": FrameworkRegion.INTERNATIONAL.value,
         "binding_level": BindingLevel.VOLUNTARY_STANDARD.value,
+        "document_url": "https://www.iso.org/standard/81230.html",
         "focus_areas": [
             "Certifiable AI management system lifecycle",
             "AI System Impact Assessment (Clause 6.1.4)",
@@ -327,6 +342,7 @@ GLOBAL_REFERENCE_LEGISLATION: list[dict[str, Any]] = [
         "year": "2018",
         "summary": "Right not to be subject to solely automated decision-making, including profiling, producing legal or similarly significant effects.",
         "official_reference": "Regulation (EU) 2016/679, Articles 5, 6, 9 and 22",
+        "document_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
     },
     {
         "id": "REF_SPAIN_AESIA",
@@ -337,6 +353,7 @@ GLOBAL_REFERENCE_LEGISLATION: list[dict[str, Any]] = [
         "year": "2023",
         "summary": "Establishes the Spanish Agency for the Supervision of Artificial Intelligence (AESIA), the first national AI supervisory authority in the EU.",
         "official_reference": "Real Decreto 729/2023, BOE",
+        "document_url": "https://www.boe.es/eli/es/rd/2023/08/22/729",
     },
     {
         "id": "REF_ITALY_AI_LAW",
@@ -347,6 +364,7 @@ GLOBAL_REFERENCE_LEGISLATION: list[dict[str, Any]] = [
         "year": "2025",
         "summary": "National framework complementing the EU AI Act on healthcare, labor, copyright, public administration, and judicial AI uses.",
         "official_reference": "Legge sull'intelligenza artificiale (Senato DDL 1146)",
+        "document_url": "https://www.senato.it/leg/19/BGT/Schede/Ddliter/58259.htm",
     },
     {
         "id": "REF_SWITZERLAND_AI",
@@ -357,6 +375,7 @@ GLOBAL_REFERENCE_LEGISLATION: list[dict[str, Any]] = [
         "year": "2025",
         "summary": "Sector-specific regulatory strategy aligned with ratification of the Council of Europe AI Convention rather than a single horizontal act.",
         "official_reference": "Swiss Federal Council / OFCOM AI Overview (2025)",
+        "document_url": "https://www.bakom.admin.ch/bakom/en/homepage/digital-switzerland-and-internet/strategie-digitale-schweiz/ai.html",
     },
     # Americas
     {
@@ -368,6 +387,7 @@ GLOBAL_REFERENCE_LEGISLATION: list[dict[str, Any]] = [
         "year": "2023",
         "summary": "Requires annual independent bias audits, public audit summaries, and candidate notices before using automated hiring tools.",
         "official_reference": "NYC Admin. Code § 20-870 et seq. (DCWP Rules)",
+        "document_url": "https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page",
     },
     {
         "id": "REF_CALIFORNIA_SB942",
@@ -378,6 +398,7 @@ GLOBAL_REFERENCE_LEGISLATION: list[dict[str, Any]] = [
         "year": "2024",
         "summary": "Mandates AI detection tools and latent/manifest provenance disclosures for large-scale generative AI providers.",
         "official_reference": "California Bus. & Prof. Code §§ 22757.1-22757.5",
+        "document_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB942",
     },
     {
         "id": "REF_CANADA_GENAI_CODE",
@@ -388,6 +409,7 @@ GLOBAL_REFERENCE_LEGISLATION: list[dict[str, Any]] = [
         "year": "2023",
         "summary": "Voluntary commitments on accountability, safety, fairness, transparency, and human oversight following the prorogation of Bill C-27 (AIDA).",
         "official_reference": "ISED Canada Voluntary Code of Conduct (2023)",
+        "document_url": "https://ised-isde.canada.ca/site/ised/en/voluntary-code-conduct-responsible-development-and-management-advanced-generative-ai-systems",
     },
     {
         "id": "REF_CHILE_AI_BILL",
@@ -398,6 +420,7 @@ GLOBAL_REFERENCE_LEGISLATION: list[dict[str, Any]] = [
         "year": "2024",
         "summary": "Risk-based legislative proposal inspired by the EU AI Act establishing prohibited practices, high-risk duties, and institutional governance.",
         "official_reference": "Camara de Diputadas y Diputados de Chile, Boletin 16.821-19",
+        "document_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17393&prmBOLETIN=16821-19",
     },
     {
         "id": "REF_COLOMBIA_CONPES_4144",
@@ -408,6 +431,7 @@ GLOBAL_REFERENCE_LEGISLATION: list[dict[str, Any]] = [
         "year": "2025",
         "summary": "National public policy roadmap addressing ethical AI governance, data infrastructure, risk management, and talent development.",
         "official_reference": "DNP Colombia, Documento CONPES 4144 (2025)",
+        "document_url": "https://colaboracion.dnp.gov.co/CDT/Conpes/Econ%C3%B3micos/4144.pdf",
     },
     # Asia-Pacific
     {
@@ -419,6 +443,7 @@ GLOBAL_REFERENCE_LEGISLATION: list[dict[str, Any]] = [
         "year": "2024",
         "summary": "Ten voluntary guardrails covering accountability, risk management, testing, transparency, and human control in high-risk settings.",
         "official_reference": "Australian Dept. of Industry, Science and Resources (2024)",
+        "document_url": "https://www.industry.gov.au/publications/voluntary-ai-safety-standard",
     },
     {
         "id": "REF_ASEAN_AI_GUIDE",
@@ -429,6 +454,7 @@ GLOBAL_REFERENCE_LEGISLATION: list[dict[str, Any]] = [
         "year": "2024",
         "summary": "Regional interoperability guide promoting transparency, fairness, human-centricity, and risk-based governance across ASEAN member states.",
         "official_reference": "ASEAN Digital Ministers' Meeting (ADGMIN, 2024-2025)",
+        "document_url": "https://asean.org/book/asean-guide-on-ai-governance-and-ethics/",
     },
     {
         "id": "REF_NZ_ALGORITHM_CHARTER",
@@ -439,6 +465,7 @@ GLOBAL_REFERENCE_LEGISLATION: list[dict[str, Any]] = [
         "year": "2020",
         "summary": "Public-sector commitment to transparency, Treaty of Waitangi partnership, bias mitigation, and human oversight in government algorithms.",
         "official_reference": "Stats NZ / data.govt.nz Algorithm Charter",
+        "document_url": "https://data.govt.nz/toolkit/data-ethics/government-algorithm-transparency-and-accountability/algorithm-charter/",
     },
     {
         "id": "REF_TAIWAN_AI_BASIC_ACT",
@@ -449,6 +476,7 @@ GLOBAL_REFERENCE_LEGISLATION: list[dict[str, Any]] = [
         "year": "2024",
         "summary": "Framework bill establishing seven core AI principles (sustainability, human autonomy, privacy, transparency, fairness, accountability, security).",
         "official_reference": "National Science and Technology Council (NSTC, 2024)",
+        "document_url": "https://www.nstc.gov.tw/",
     },
     # Africa
     {
@@ -460,6 +488,7 @@ GLOBAL_REFERENCE_LEGISLATION: list[dict[str, Any]] = [
         "year": "2024",
         "summary": "National policy framework emphasizing ethical AI, POPIA data protection alignment, bias prevention, and inclusive digital development.",
         "official_reference": "DCDT South Africa, National AI Policy Framework (2024)",
+        "document_url": "https://www.dcdt.gov.za/sa-national-ai-policy-framework.html",
     },
     {
         "id": "REF_NIGERIA_NAIS",
@@ -470,6 +499,7 @@ GLOBAL_REFERENCE_LEGISLATION: list[dict[str, Any]] = [
         "year": "2024",
         "summary": "National strategy prioritizing local language datasets, ethical governance, NDPA data privacy compliance, and inclusive innovation.",
         "official_reference": "Federal Ministry of Communications, Innovation & Digital Economy (2024)",
+        "document_url": "https://ncair.nitda.gov.ng/",
     },
     {
         "id": "REF_KENYA_AI_STRATEGY",
@@ -480,6 +510,7 @@ GLOBAL_REFERENCE_LEGISLATION: list[dict[str, Any]] = [
         "year": "2025",
         "summary": "Five-year governance and innovation framework aligned with Kenya's Data Protection Act and ethical AI standards.",
         "official_reference": "Ministry of Information, Communications and the Digital Economy (2025)",
+        "document_url": "https://ict.go.ke/",
     },
     {
         "id": "REF_RWANDA_AI_POLICY",
@@ -490,6 +521,7 @@ GLOBAL_REFERENCE_LEGISLATION: list[dict[str, Any]] = [
         "year": "2023",
         "summary": "Responsible AI adoption roadmap combining ethical guidelines, data governance, and public-sector capacity building.",
         "official_reference": "Ministry of ICT and Innovation, Republic of Rwanda (2023)",
+        "document_url": "https://www.minict.gov.rw/policies",
     },
     # International
     {
@@ -501,6 +533,7 @@ GLOBAL_REFERENCE_LEGISLATION: list[dict[str, Any]] = [
         "year": "2021",
         "summary": "First global normative instrument on AI ethics covering proportionality, fairness, linguistic diversity, and Ethical Impact Assessment (EIA).",
         "official_reference": "UNESCO SHS/BIO/PI/2021/1 (Adopted Nov. 2021)",
+        "document_url": "https://unesdoc.unesco.org/ark:/48223/pf0000381137",
     },
     {
         "id": "REF_OECD_AI_PRINCIPLES",
@@ -511,6 +544,7 @@ GLOBAL_REFERENCE_LEGISLATION: list[dict[str, Any]] = [
         "year": "2024",
         "summary": "Intergovernmental principles for trustworthy AI (updated May 2024) addressing human rights, transparency, robustness, and accountability.",
         "official_reference": "OECD/LEGAL/0449 (Revised May 2024)",
+        "document_url": "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449",
     },
     {
         "id": "REF_UNGA_AI_RES",
@@ -521,6 +555,7 @@ GLOBAL_REFERENCE_LEGISLATION: list[dict[str, Any]] = [
         "year": "2024",
         "summary": "Consensus UN resolution affirming human rights, non-discrimination, privacy, and sustainable development throughout the AI lifecycle.",
         "official_reference": "UNGA Resolution A/RES/78/265 (March 2024)",
+        "document_url": "https://digitallibrary.un.org/record/4043404",
     },
     {
         "id": "REF_G7_HIROSHIMA",
@@ -531,6 +566,7 @@ GLOBAL_REFERENCE_LEGISLATION: list[dict[str, Any]] = [
         "year": "2023",
         "summary": "Voluntary international principles and reporting framework for organizations developing advanced and generative AI systems.",
         "official_reference": "G7 Hiroshima AI Process (Oct. 2023)",
+        "document_url": "https://www.mofa.go.jp/ecm/ec/page5e_000076.html",
     },
 ]
 

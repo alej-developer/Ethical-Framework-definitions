@@ -29,6 +29,7 @@ export interface Translations {
   executableBadge: string;
   referenceBadge: string;
   simulateWithFrameworkBtn: string;
+  officialDocumentLinkText: string;
   internationalInstrumentsLabel: string;
   nextToDecisionBtn: string;
   backToCaseBtn: string;
@@ -142,6 +143,7 @@ export const dictionary: Record<Language, Translations> = {
     executableBadge: "Simulator Evaluator",
     referenceBadge: "Consultation",
     simulateWithFrameworkBtn: "Evaluate in simulator →",
+    officialDocumentLinkText: "Official document ↗",
     internationalInstrumentsLabel: "International & Continental Instruments",
     nextToDecisionBtn: "Continue to Decision & Frameworks →",
     backToCaseBtn: "← Back to Case Study",
@@ -253,6 +255,7 @@ export const dictionary: Record<Language, Translations> = {
     executableBadge: "Evaluable en Simulador",
     referenceBadge: "Solo Consulta",
     simulateWithFrameworkBtn: "Evaluar en simulador →",
+    officialDocumentLinkText: "Ver / Descargar oficial ↗",
     internationalInstrumentsLabel: "Tratados Internacionales y Estrategias Continentales",
     nextToDecisionBtn: "Continuar a Decisión y Marcos →",
     backToCaseBtn: "← Volver al Caso",

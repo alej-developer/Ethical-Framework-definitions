@@ -15,3 +15,16 @@ export function escapeHtml(value: unknown): string {
   }
   return String(value).replace(/[&<>"']/g, (char) => HTML_ESCAPE_MAP[char] ?? char);
 }
+
+export function isSafeHttpsUrl(value: string | undefined | null): value is string {
+  // EN: Allow only https:// URLs for external official document links | ES: Permitir solo URLs https:// para enlaces externos a documentos oficiales
+  if (!value) {
+    return false;
+  }
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
