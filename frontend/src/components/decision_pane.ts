@@ -22,7 +22,7 @@ import {
   ReferenceFrameworkInfo,
   RegionFilter,
 } from "../types/index.ts";
-import { escapeHtml } from "../utils/escape_html.ts";
+import { escapeHtml, isSafeHttpsUrl } from "../utils/escape_html.ts";
 
 const REGION_ORDER: FrameworkRegion[] = ["EUROPE", "AMERICAS", "ASIA_PACIFIC", "AFRICA", "INTERNATIONAL"];
 const REGION_LABEL: Record<FrameworkRegion, keyof Translations> = {
@@ -482,6 +482,11 @@ export class DecisionPaneComponent {
               </div>
               <p class="reg-card-body">${escapeHtml(item.summary)}</p>
               <span class="reference-item-source">${getTranslation("officialReferenceLabel", lang)}: ${escapeHtml(item.official_reference)}</span>
+              ${
+                isSafeHttpsUrl(item.document_url)
+                  ? `<div class="world-law-action"><a href="${escapeHtml(item.document_url)}" target="_blank" rel="noopener noreferrer" class="btn-chip btn-doc-link">${getTranslation("officialDocumentLinkText", lang)}</a></div>`
+                  : ""
+              }
             </article>`,
         )
         .join("")}

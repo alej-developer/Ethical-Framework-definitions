@@ -29,6 +29,7 @@ def test_frameworks_endpoint() -> None:
         assert f["name"] and f["jurisdiction"] and f["focus_areas"]
         assert f["region"] in {r.value for r in FrameworkRegion}
         assert f["binding_level"] in {b.value for b in BindingLevel}
+        assert isinstance(f["document_url"], str) and f["document_url"].startswith("https://")
 
 
 def test_reference_frameworks_endpoint() -> None:
@@ -43,6 +44,7 @@ def test_reference_frameworks_endpoint() -> None:
         assert item["id"] and item["name"] and item["jurisdiction"]
         assert item["year"] and item["summary"] and item["official_reference"]
         assert item["binding_level"] in {b.value for b in BindingLevel}
+        assert isinstance(item["document_url"], str) and item["document_url"].startswith("https://")
 
 
 def test_frameworks_endpoint_matches_evaluator_metadata() -> None:

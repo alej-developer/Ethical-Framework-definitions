@@ -32,6 +32,7 @@ export interface FrameworkInfo {
   region: FrameworkRegion;
   binding_level: BindingLevel;
   focus_areas: string[];
+  document_url?: string;
 }
 
 /** EN: Consultation-only global legislation entry returned by GET /api/v1/frameworks/reference. | ES: Entrada de legislacion global solo para consulta devuelta por GET /api/v1/frameworks/reference. */
@@ -44,6 +45,7 @@ export interface ReferenceFrameworkInfo {
   year: string;
   summary: string;
   official_reference: string;
+  document_url?: string;
 }
 
 export interface LinguisticArtifact {

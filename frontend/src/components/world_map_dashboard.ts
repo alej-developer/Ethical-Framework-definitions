@@ -9,7 +9,7 @@ import {
   Language,
   ReferenceFrameworkInfo,
 } from "../types/index.ts";
-import { escapeHtml } from "../utils/escape_html.ts";
+import { escapeHtml, isSafeHttpsUrl } from "../utils/escape_html.ts";
 
 interface TerritoryDef {
   id: string;
@@ -30,6 +30,7 @@ interface UnifiedLawEntry {
   year?: string;
   description: string;
   officialReference?: string;
+  documentUrl?: string;
 }
 
 const BINDING_LABEL: Record<BindingLevel, keyof Translations> = {
@@ -338,6 +339,7 @@ export class WorldMapDashboardComponent {
         binding_level: f.binding_level,
         isExecutable: true,
         description: f.focus_areas.join(" · "),
+        documentUrl: f.document_url,
       });
     }
     for (const raw of reference) {
@@ -351,6 +353,7 @@ export class WorldMapDashboardComponent {
         year: r.year,
         description: r.summary,
         officialReference: r.official_reference,
+        documentUrl: r.document_url,
       });
     }
     return map;
@@ -558,16 +561,18 @@ export class WorldMapDashboardComponent {
                     ? `<span class="reference-item-source">${getTranslation("officialReferenceLabel", lang)}: ${escapeHtml(entry.officialReference)}</span>`
                     : ""
                 }
-                ${
-                  entry.isExecutable
-                    ? `
-                  <div class="world-law-action">
-                    <button type="button" class="btn-chip btn-sim-fw" data-fw-id="${escapeHtml(entry.id)}">
-                      ${getTranslation("simulateWithFrameworkBtn", lang)}
-                    </button>
-                  </div>`
-                    : ""
-                }
+                <div class="world-law-action">
+                  ${
+                    isSafeHttpsUrl(entry.documentUrl)
+                      ? `<a href="${escapeHtml(entry.documentUrl)}" target="_blank" rel="noopener noreferrer" class="btn-chip btn-doc-link">${getTranslation("officialDocumentLinkText", lang)}</a>`
+                      : ""
+                  }
+                  ${
+                    entry.isExecutable
+                      ? `<button type="button" class="btn-chip btn-sim-fw" data-fw-id="${escapeHtml(entry.id)}">${getTranslation("simulateWithFrameworkBtn", lang)}</button>`
+                      : ""
+                  }
+                </div>
               </article>`,
               )
               .join("")}

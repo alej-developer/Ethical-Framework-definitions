@@ -1564,6 +1564,23 @@ main:focus-visible {
 
 .world-law-action {
   margin-top: var(--space-xs);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: center;
+}
+
+.btn-doc-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent-primary-text);
+  border-color: var(--accent-primary);
+}
+
+.btn-doc-link:hover {
+  background: var(--accent-primary-soft);
+  color: var(--text-primary);
 }
 
 /* EN: Responsive Breakpoints (Tablet & Mobile) | ES: Puntos de Ruptura Responsivos */
