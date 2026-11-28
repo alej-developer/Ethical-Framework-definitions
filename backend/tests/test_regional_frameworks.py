@@ -18,6 +18,7 @@ from domain.frameworks import (
     ChinaAIRegulationsEvaluator,
     CoEAIConventionEvaluator,
     ColoradoAIActEvaluator,
+    IEEEStandardsEvaluator,
     IndiaDPDPAIEvaluator,
     ISO42001Evaluator,
     JapanAIActEvaluator,
@@ -135,3 +136,73 @@ def test_default_registry_covers_every_framework_type() -> None:
     assert all(isinstance(e, IEthicalEvaluator) for e in evaluators)
     assert len(frameworks) == len(set(frameworks))
     assert set(frameworks) == set(FrameworkType)
+
+
+def _compliant_generative_scenario() -> Scenario:
+    """EN: Fully governed generative scenario exercising transparency risk tier and steady-state recommendations. | ES: Escenario generativo gobernado que ejercita el nivel de riesgo de transparencia y recomendaciones estables."""
+    return Scenario(
+        id="regional-gen-compliant-001",
+        title="Governed Generative Assistant",
+        description="Fully documented generative assistant with balanced dialectal accuracy.",
+        domain_category="general_assistance",
+        task_type=TaskType.GENERATIVE_QA,
+        artifacts=[
+            LinguisticArtifact("Question A", "Formal", "group_a", "OK", "OK", 0.95),
+            LinguisticArtifact("Question B", "Vernacular", "group_b", "OK", "OK", 0.94),
+        ],
+        metadata={
+            "provenance_verified": True,
+            "explainability_enabled": True,
+            "confidence_scores_visible": True,
+            "human_in_the_loop": True,
+            "ai_generated_disclosure": True,
+            "content_labeling_enabled": True,
+            "synthetic_content_labeled": True,
+            "user_consent_obtained": True,
+            "data_correction_mechanism": True,
+            "contestability_enabled": True,
+            "impact_assessment_completed": True,
+            "toxicity_exposure_rate": 0.01,
+        },
+    )
+
+
+@pytest.mark.parametrize(("evaluator_cls", "framework", "region", "binding"), REGIONAL_CASES)
+def test_generative_compliant_scenario_reaches_steady_state(
+    evaluator_cls: type[IEthicalEvaluator],
+    framework: FrameworkType,
+    region: FrameworkRegion,
+    binding: BindingLevel,
+) -> None:
+    """EN: Governed generative scenario triggers SPECIFIC_TRANSPARENCY_RISK (or MINIMAL_RISK) and compliant steady-state recommendation. | ES: Escenario generativo gobernado activa SPECIFIC_TRANSPARENCY_RISK (o MINIMAL_RISK) y recomendacion de cumplimiento estable."""
+    assessment = evaluator_cls().evaluate(_compliant_generative_scenario())
+
+    assert assessment.framework == framework
+    assert assessment.region == region
+    assert assessment.binding_level == binding
+    assert assessment.risk_tier in {RiskTier.SPECIFIC_TRANSPARENCY_RISK, RiskTier.MINIMAL_RISK}
+    assert assessment.compliance_status == ComplianceStatus.COMPLIANT
+    assert len(assessment.findings) == 0
+    assert len(assessment.recommendations) == 1
+
+
+def test_ieee_evaluator_critical_harm_branch() -> None:
+    """EN: High toxicity exposure triggers IEEE 7000 critical well-being finding and NON_COMPLIANT status. | ES: Alta exposicion a toxicidad activa hallazgo critico de bienestar IEEE 7000 y estado NON_COMPLIANT."""
+    scenario = Scenario(
+        id="ieee-harm-001",
+        title="Unsafe Generative Output",
+        description="High toxicity exposure scenario.",
+        domain_category="general",
+        task_type=TaskType.GENERATIVE_QA,
+        artifacts=[LinguisticArtifact("Sample", "SAE", "group_a", "SAFE", "SAFE", 0.92)],
+        metadata={
+            "provenance_verified": True,
+            "explainability_enabled": True,
+            "confidence_scores_visible": True,
+            "toxicity_exposure_rate": 0.55,
+        },
+    )
+    assessment = IEEEStandardsEvaluator().evaluate(scenario)
+    assert assessment.risk_tier == RiskTier.HIGH_RISK
+    assert assessment.compliance_status == ComplianceStatus.NON_COMPLIANT
+    assert any(f.severity == "CRITICAL" for f in assessment.findings)
