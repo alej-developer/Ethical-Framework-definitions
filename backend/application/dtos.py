@@ -97,9 +97,13 @@ class ScenarioDTO(BaseModel):
 class EvaluateScenarioRequest(BaseModel):
     """EN: DTO request schema for triggering scenario evaluation. | ES: Esquema DTO de solicitud para activar la evaluacion de escenarios."""
 
-    scenario_id: str = Field(..., description="Unique scenario identifier")
+    model_config = ConfigDict(extra="forbid")
+
+    scenario_id: str = Field(..., min_length=1, max_length=128, description="Unique scenario identifier")
     frameworks: list[str] = Field(
         default_factory=_all_framework_ids,
+        min_length=1,
+        max_length=32,
         description="Target frameworks for evaluation",
     )
 
@@ -169,14 +173,22 @@ class CaseStudyDTO(BaseModel):
 class SubmitDecisionRequest(BaseModel):
     """EN: Request payload for submitting an ethical decision for a case study. | ES: Carga de solicitud para enviar una decision etica para un caso de estudio."""
 
-    case_id: str = Field(..., min_length=1, description="Identifier of the target case study")
-    selected_option_id: str = Field(..., min_length=1, description="Identifier of the chosen decision alternative")
-    user_rationale: str = Field(..., min_length=10, description="User justification for the selected intervention")
+    model_config = ConfigDict(extra="forbid")
+
+    case_id: str = Field(..., min_length=1, max_length=128, description="Identifier of the target case study")
+    selected_option_id: str = Field(
+        ..., min_length=1, max_length=128, description="Identifier of the chosen decision alternative"
+    )
+    user_rationale: str = Field(
+        ..., min_length=10, max_length=4000, description="User justification for the selected intervention"
+    )
     custom_weights: dict[str, float] | None = Field(
         default=None, description="Optional custom dimension weights for matrix evaluation"
     )
     frameworks: list[str] = Field(
         default_factory=_all_framework_ids,
+        min_length=1,
+        max_length=32,
         description="International frameworks to cross-evaluate against",
     )
 

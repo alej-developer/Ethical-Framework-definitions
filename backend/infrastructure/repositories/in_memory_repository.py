@@ -376,12 +376,16 @@ class InMemoryScenarioRepository(IScenarioRepository):
 
 
 class InMemoryAssessmentRepository(IAssessmentRepository):
-    """EN: In-memory store for finalized ethical evaluations. | ES: Almacenamiento en memoria para evaluaciones eticas finalizadas."""
+    """EN: Bounded in-memory store for finalized ethical evaluations. | ES: Almacenamiento en memoria acotado para evaluaciones eticas finalizadas."""
 
-    def __init__(self) -> None:
+    def __init__(self, max_entries: int = 1000) -> None:
+        self._max_entries = max(1, max_entries)
         self._assessments: dict[str, EthicalAssessment] = {}
 
     def save(self, assessment: EthicalAssessment) -> None:
+        if assessment.id not in self._assessments and len(self._assessments) >= self._max_entries:
+            oldest_key = next(iter(self._assessments))
+            del self._assessments[oldest_key]
         self._assessments[assessment.id] = assessment
 
     def get_by_id(self, assessment_id: str) -> EthicalAssessment | None:
@@ -392,12 +396,16 @@ class InMemoryAssessmentRepository(IAssessmentRepository):
 
 
 class InMemoryDecisionImpactRepository(IDecisionImpactRepository):
-    """EN: In-memory store for decision impact assessment records. | ES: Almacenamiento en memoria para registros de evaluacion de impacto de decision."""
+    """EN: Bounded in-memory store for decision impact assessment records. | ES: Almacenamiento en memoria acotado para registros de evaluacion de impacto de decision."""
 
-    def __init__(self) -> None:
+    def __init__(self, max_entries: int = 1000) -> None:
+        self._max_entries = max(1, max_entries)
         self._results: dict[str, DecisionImpactResult] = {}
 
     def save(self, result: DecisionImpactResult) -> None:
+        if result.decision_id not in self._results and len(self._results) >= self._max_entries:
+            oldest_key = next(iter(self._results))
+            del self._results[oldest_key]
         self._results[result.decision_id] = result
 
     def get_by_id(self, decision_id: str) -> DecisionImpactResult | None:
