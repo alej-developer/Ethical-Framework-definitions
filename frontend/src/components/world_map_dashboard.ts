@@ -1,5 +1,6 @@
-/** EN: Landing Dashboard component rendering an interactive Global AI Legislation World Map (Natural Earth 110m simplified public domain SVG, zero external services) linked to executable and consultation frameworks. | ES: Componente de pantalla de entrada del Dashboard que renderiza un Mapa Mundial interactivo de Legislacion en IA (SVG simplificado Natural Earth 110m de dominio publico, sin servicios externos) vinculado a los marcos evaluables y de consulta. */
+/** EN: Landing Dashboard component rendering an interactive Global AI Legislation World Map (Natural Earth 110m + 50m islands Public Domain SVG, zero external services) linked to executable and consultation frameworks. | ES: Componente de pantalla de entrada del Dashboard que renderiza un Mapa Mundial interactivo de Legislacion en IA (SVG de dominio publico Natural Earth 110m + islas 50m, sin servicios externos) vinculado a los marcos evaluables y de consulta. */
 
+import { TERRITORY_GEOMETRIES, WORLD_BACKDROP_PATHS } from "../data/world_map_natural_earth.ts";
 import { localizeFrameworkInfo, localizeReferenceFramework } from "../i18n/content_es.ts";
 import { getTranslation, Translations } from "../i18n/translations.ts";
 import { actions, appStore } from "../state/store.ts";
@@ -14,10 +15,8 @@ import { escapeHtml, isSafeHttpsUrl } from "../utils/escape_html.ts";
 interface TerritoryDef {
   id: string;
   names: Record<Language, string>;
-  path?: string;
-  labelX?: number;
-  labelY?: number;
   frameworkIds: string[];
+  pinRadius?: number;
 }
 
 interface UnifiedLawEntry {
@@ -44,208 +43,125 @@ const BINDING_PRIORITY: Record<BindingLevel, number> = {
   VOLUNTARY_STANDARD: 1,
 };
 
-// EN: Neutral landmass silhouettes (Equirectangular 1000x480, simplified Natural Earth 110m Public Domain) | ES: Siluetas continentales neutras (Equirectangular 1000x480, Natural Earth 110m simplificado de dominio publico)
-const BACKDROP_LANDMASSES: string[] = [
-  // Greenland
-  "M 318,22 L 392,16 L 415,48 L 385,96 L 348,92 L 325,58 Z",
-  // Alaska & North America backdrop
-  "M 40,66 L 105,46 L 265,42 L 315,74 L 292,135 L 240,185 L 195,215 L 165,204 L 138,162 L 104,132 L 72,96 Z",
-  // South America backdrop
-  "M 232,226 L 306,232 L 352,276 L 332,348 L 284,424 L 258,424 L 245,350 L 222,278 Z",
-  // Europe & Eurasia backdrop
-  "M 455,95 L 545,62 L 620,52 L 820,44 L 935,72 L 905,138 L 835,195 L 775,235 L 705,235 L 655,208 L 592,202 L 540,164 L 468,154 Z",
-  // Africa backdrop
-  "M 452,168 L 552,164 L 615,218 L 598,308 L 550,388 L 512,388 L 486,306 L 442,246 L 440,196 Z",
-  // Southeast Asia & Indonesia islands backdrop
-  "M 762,242 L 828,256 L 866,276 L 838,288 L 786,278 Z",
-  // Australia & NZ backdrop
-  "M 796,308 L 896,304 L 916,374 L 856,396 L 796,366 Z",
-];
-
-// EN: Clickable jurisdictions mapped explicitly to backend executable + reference framework IDs | ES: Jurisdicciones interactivas mapeadas explicitamente a los IDs de marcos ejecutables y de consulta del backend
+// EN: Clickable jurisdictions mapped explicitly to Natural Earth geometries and backend executable + reference framework IDs | ES: Jurisdicciones interactivas mapeadas explicitamente a las geometrias Natural Earth y a los IDs de marcos ejecutables y de consulta del backend
 const TERRITORIES: TerritoryDef[] = [
   {
     id: "CA",
     names: { en: "Canada", es: "Canadá", fr: "Canada", de: "Kanada" },
-    path: "M 105,54 L 278,50 L 298,108 L 245,124 L 122,124 L 95,96 Z",
-    labelX: 192,
-    labelY: 94,
     frameworkIds: ["REF_CANADA_GENAI_CODE"],
   },
   {
     id: "US",
     names: { en: "United States", es: "Estados Unidos", fr: "États-Unis", de: "Vereinigte Staaten" },
-    path: "M 122,124 L 272,124 L 266,162 L 235,178 L 166,174 L 124,154 Z",
-    labelX: 194,
-    labelY: 152,
     frameworkIds: ["NIST_AI_RMF", "COLORADO_AI_ACT", "REF_NYC_LL144", "REF_CALIFORNIA_SB942"],
   },
   {
     id: "CO",
     names: { en: "Colombia", es: "Colombia", fr: "Colombie", de: "Kolumbien" },
-    path: "M 236,226 L 264,226 L 268,256 L 238,258 Z",
-    labelX: 251,
-    labelY: 245,
     frameworkIds: ["REF_COLOMBIA_CONPES_4144"],
   },
   {
     id: "PE",
     names: { en: "Peru", es: "Perú", fr: "Pérou", de: "Peru" },
-    path: "M 228,258 L 258,258 L 262,306 L 236,306 Z",
-    labelX: 244,
-    labelY: 285,
     frameworkIds: ["PERU_AI_LAW_31814"],
   },
   {
     id: "BR",
     names: { en: "Brazil", es: "Brasil", fr: "Brésil", de: "Brasilien" },
-    path: "M 264,244 L 324,252 L 348,292 L 324,344 L 278,342 L 262,296 Z",
-    labelX: 302,
-    labelY: 298,
     frameworkIds: ["BRAZIL_PL_2338"],
   },
   {
     id: "CL",
     names: { en: "Chile", es: "Chile", fr: "Chili", de: "Chile" },
-    path: "M 244,310 L 260,310 L 264,412 L 248,412 Z",
-    labelX: 254,
-    labelY: 365,
     frameworkIds: ["REF_CHILE_AI_BILL"],
   },
   {
     id: "UK",
     names: { en: "United Kingdom", es: "Reino Unido", fr: "Royaume-Uni", de: "Vereinigtes Königreich" },
-    path: "M 456,92 L 478,90 L 480,122 L 458,124 Z",
-    labelX: 468,
-    labelY: 109,
     frameworkIds: ["UK_AI_GOVERNANCE"],
   },
   {
     id: "EU",
     names: { en: "European Union", es: "Unión Europea", fr: "Union européenne", de: "Europäische Union" },
-    path: "M 484,84 L 560,78 L 568,144 L 484,148 Z",
-    labelX: 526,
-    labelY: 114,
     frameworkIds: ["EU_AI_ACT", "COE_AI_CONVENTION", "REF_GDPR_ART22"],
   },
   {
     id: "ES",
     names: { en: "Spain", es: "España", fr: "Espagne", de: "Spanien" },
-    path: "M 460,136 L 492,136 L 490,158 L 460,158 Z",
-    labelX: 475,
-    labelY: 150,
     frameworkIds: ["REF_SPAIN_AESIA", "EU_AI_ACT"],
   },
   {
     id: "CH",
     names: { en: "Switzerland", es: "Suiza", fr: "Suisse", de: "Schweiz" },
-    path: "M 500,124 L 518,124 L 518,136 L 500,136 Z",
-    labelX: 509,
-    labelY: 132,
     frameworkIds: ["REF_SWITZERLAND_AI"],
+    pinRadius: 4.5,
   },
   {
     id: "IT",
     names: { en: "Italy", es: "Italia", fr: "Italie", de: "Italien" },
-    path: "M 516,136 L 538,136 L 544,164 L 522,164 Z",
-    labelX: 530,
-    labelY: 152,
     frameworkIds: ["REF_ITALY_AI_LAW", "EU_AI_ACT"],
   },
   {
     id: "NG",
     names: { en: "Nigeria", es: "Nigeria", fr: "Nigeria", de: "Nigeria" },
-    path: "M 494,216 L 524,216 L 526,244 L 496,246 Z",
-    labelX: 510,
-    labelY: 233,
     frameworkIds: ["REF_NIGERIA_NAIS", "AU_CONTINENTAL_AI"],
   },
   {
     id: "RW",
     names: { en: "Rwanda", es: "Ruanda", fr: "Rwanda", de: "Ruanda" },
-    path: "M 556,252 L 572,252 L 572,268 L 556,268 Z",
-    labelX: 564,
-    labelY: 262,
     frameworkIds: ["REF_RWANDA_AI_POLICY", "AU_CONTINENTAL_AI"],
+    pinRadius: 5,
   },
   {
     id: "KE",
     names: { en: "Kenya", es: "Kenia", fr: "Kenya", de: "Kenia" },
-    path: "M 574,242 L 600,242 L 600,272 L 574,272 Z",
-    labelX: 587,
-    labelY: 260,
     frameworkIds: ["REF_KENYA_AI_STRATEGY", "AU_CONTINENTAL_AI"],
   },
   {
     id: "ZA",
     names: { en: "South Africa", es: "Sudáfrica", fr: "Afrique du Sud", de: "Südafrika" },
-    path: "M 514,344 L 564,342 L 556,386 L 516,384 Z",
-    labelX: 538,
-    labelY: 368,
     frameworkIds: ["REF_SOUTH_AFRICA_AI_POLICY", "AU_CONTINENTAL_AI"],
   },
   {
     id: "IN",
     names: { en: "India", es: "India", fr: "Inde", de: "Indien" },
-    path: "M 678,176 L 732,176 L 718,242 L 692,242 Z",
-    labelX: 705,
-    labelY: 210,
     frameworkIds: ["INDIA_DPDP_AI"],
   },
   {
     id: "CN",
     names: { en: "China", es: "China", fr: "Chine", de: "China" },
-    path: "M 718,120 L 832,116 L 838,194 L 748,198 L 716,166 Z",
-    labelX: 780,
-    labelY: 160,
     frameworkIds: ["CHINA_AI_REGULATIONS"],
   },
   {
     id: "KR",
     names: { en: "South Korea", es: "Corea del Sur", fr: "Corée du Sud", de: "Südkorea" },
-    path: "M 844,142 L 864,142 L 864,168 L 844,168 Z",
-    labelX: 854,
-    labelY: 158,
     frameworkIds: ["KOREA_AI_BASIC_ACT"],
   },
   {
     id: "JP",
     names: { en: "Japan", es: "Japón", fr: "Japon", de: "Japan" },
-    path: "M 874,128 L 904,124 L 900,174 L 872,174 Z",
-    labelX: 888,
-    labelY: 154,
     frameworkIds: ["JAPAN_AI_ACT"],
   },
   {
     id: "TW",
     names: { en: "Taiwan", es: "Taiwán", fr: "Taïwan", de: "Taiwan" },
-    path: "M 838,192 L 854,192 L 854,212 L 838,212 Z",
-    labelX: 846,
-    labelY: 205,
     frameworkIds: ["REF_TAIWAN_AI_BASIC_ACT"],
+    pinRadius: 4.5,
   },
   {
     id: "SG",
     names: { en: "Singapore / ASEAN", es: "Singapur / ASEAN", fr: "Singapour / ASEAN", de: "Singapur / ASEAN" },
-    path: "M 776,246 L 808,246 L 808,270 L 776,270 Z",
-    labelX: 792,
-    labelY: 261,
     frameworkIds: ["SINGAPORE_AI_GOVERNANCE", "REF_ASEAN_AI_GUIDE"],
+    pinRadius: 6,
   },
   {
     id: "AU",
     names: { en: "Australia", es: "Australia", fr: "Australie", de: "Australien" },
-    path: "M 800,312 L 892,308 L 910,370 L 856,390 L 800,362 Z",
-    labelX: 854,
-    labelY: 350,
     frameworkIds: ["REF_AUSTRALIA_AI_SAFETY"],
   },
   {
     id: "NZ",
     names: { en: "New Zealand", es: "Nueva Zelanda", fr: "Nouvelle-Zélande", de: "Neuseeland" },
-    path: "M 928,374 L 954,368 L 950,412 L 924,412 Z",
-    labelX: 940,
-    labelY: 394,
     frameworkIds: ["REF_NZ_ALGORITHM_CHARTER"],
   },
   {
@@ -380,8 +296,9 @@ export class WorldMapDashboardComponent {
           .filter((e): e is UnifiedLawEntry => Boolean(e))
       : allEntries;
 
-    const mapPathsHtml = TERRITORIES.filter((t) => Boolean(t.path))
+    const mapPathsHtml = TERRITORIES.filter((t) => Boolean(TERRITORY_GEOMETRIES[t.id]))
       .map((t) => {
+        const geom = TERRITORY_GEOMETRIES[t.id];
         const binding = this.resolveTerritoryBinding(t, unified);
         const isSelected = t.id === selectedTerritoryId;
         const label = t.names[lang] ?? t.names.en;
@@ -398,12 +315,17 @@ export class WorldMapDashboardComponent {
             aria-pressed="${isSelected ? "true" : "false"}"
             aria-label="${escapeHtml(ariaLabel)}"
           >
-            <path class="world-country-path ${bindingClass} ${isSelected ? "selected" : ""}" d="${t.path}" />
             ${
-              t.labelX !== undefined && t.labelY !== undefined
-                ? `<text class="world-country-code" x="${t.labelX}" y="${t.labelY}" text-anchor="middle">${t.id}</text>`
+              geom.path
+                ? `<path class="world-country-path ${bindingClass} ${isSelected ? "selected" : ""}" d="${geom.path}" />`
                 : ""
             }
+            ${
+              t.pinRadius
+                ? `<circle class="world-country-path ${bindingClass} ${isSelected ? "selected" : ""}" cx="${geom.labelX}" cy="${geom.labelY}" r="${t.pinRadius}" />`
+                : ""
+            }
+            <text class="world-country-code" x="${geom.labelX}" y="${geom.labelY}" text-anchor="middle" dy="0.35em">${t.id}</text>
             <title>${escapeHtml(ariaLabel)}</title>
           </g>
         `;
@@ -476,12 +398,12 @@ export class WorldMapDashboardComponent {
           <div class="world-svg-stage">
             <svg
               class="world-map-svg"
-              viewBox="0 0 1000 450"
+              viewBox="0 0 1000 470"
               role="img"
               aria-label="${escapeHtml(getTranslation("mapDashboardTitle", lang))}"
             >
               <g class="world-backdrop" aria-hidden="true">
-                ${BACKDROP_LANDMASSES.map((d) => `<path class="world-backdrop-path" d="${d}" />`).join("")}
+                ${WORLD_BACKDROP_PATHS.map((d) => `<path class="world-backdrop-path" d="${d}" />`).join("")}
               </g>
               <g class="world-territories">
                 ${mapPathsHtml}

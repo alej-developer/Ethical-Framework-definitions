@@ -1519,7 +1519,8 @@ main:focus-visible {
 .world-backdrop-path {
   fill: #1A1E24;
   stroke: #2A303A;
-  stroke-width: 1;
+  stroke-width: 0.65;
+  stroke-linejoin: round;
 }
 
 .world-territory-group {
@@ -1536,7 +1537,8 @@ main:focus-visible {
 }
 
 .world-country-path {
-  stroke-width: 1.2;
+  stroke-width: 0.85;
+  stroke-linejoin: round;
   transition: fill 0.15s ease, stroke 0.15s ease, opacity 0.15s ease;
 }
 
