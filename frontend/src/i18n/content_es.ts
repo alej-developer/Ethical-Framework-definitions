@@ -372,57 +372,465 @@ const CASE_STUDIES: Record<NonEnglishLanguage, Record<string, LocalizedCaseConte
   },
 };
 
-const FRAMEWORKS: Record<NonEnglishLanguage, Record<string, { name: string; jurisdiction: string }>> = {
+const FRAMEWORKS: Record<
+  NonEnglishLanguage,
+  Record<string, { name: string; jurisdiction: string; focus_areas: string[] }>
+> = {
   es: {
-    EU_AI_ACT: { name: "Ley de Inteligencia Artificial de la UE (Reglamento (UE) 2024/1689)", jurisdiction: "Unión Europea" },
-    UK_AI_GOVERNANCE: { name: "Principios de Regulación Pro-Innovación de la IA del Reino Unido (DSIT, 2023)", jurisdiction: "Reino Unido" },
-    COE_AI_CONVENTION: { name: "Convenio Marco sobre IA del Consejo de Europa (CETS n.º 225, 2024)", jurisdiction: "Consejo de Europa (Tratado Internacional)" },
-    NIST_AI_RMF: { name: "Marco de Gestión de Riesgos de IA del NIST 1.0 (NIST AI 100-1)", jurisdiction: "Estados Unidos" },
-    COLORADO_AI_ACT: { name: "Ley de Inteligencia Artificial de Colorado (SB 24-205, 2024)", jurisdiction: "Estados Unidos (Colorado)" },
-    BRAZIL_PL_2338: { name: "Proyecto de Ley de IA de Brasil (PL 2338/2023)", jurisdiction: "Brasil" },
-    PERU_AI_LAW_31814: { name: "Ley de Inteligencia Artificial de Perú (Ley n.º 31814, 2023)", jurisdiction: "Perú" },
-    KOREA_AI_BASIC_ACT: { name: "Ley Básica de Inteligencia Artificial de Corea del Sur", jurisdiction: "República de Corea" },
-    CHINA_AI_REGULATIONS: { name: "Normativa de IA Generativa, Síntesis Profunda y Etiquetado de China", jurisdiction: "República Popular China" },
-    JAPAN_AI_ACT: { name: "Ley de Promoción de la IA de Japón (2025) y Directrices Empresariales", jurisdiction: "Japón" },
-    SINGAPORE_AI_GOVERNANCE: { name: "Marco Modelo de Gobernanza de IA de Singapur (incl. IA Generativa)", jurisdiction: "Singapur" },
-    INDIA_DPDP_AI: { name: "Ley de Protección de Datos Personales Digitales de India de 2023 (aplicada a IA)", jurisdiction: "India" },
-    AU_CONTINENTAL_AI: { name: "Estrategia Continental de Inteligencia Artificial de la Unión Africana (2024)", jurisdiction: "Unión Africana" },
-    IEEE_7000_SERIES: { name: "Normas IEEE 7000-2021 e IEEE 7001-2021", jurisdiction: "Internacional" },
-    ISO_IEC_42001: { name: "ISO/IEC 42001:2023 Sistema de Gestión de la Inteligencia Artificial (AIMS)", jurisdiction: "Internacional (ISO/IEC)" },
+    EU_AI_ACT: {
+      name: "Ley de Inteligencia Artificial de la UE (Reglamento (UE) 2024/1689)",
+      jurisdiction: "Unión Europea",
+      focus_areas: [
+        "Prácticas de IA prohibidas",
+        "Lingüística computacional de alto riesgo (Anexo III)",
+        "Gobernanza de datos y no discriminación dialectal (artículo 10)",
+        "Transparencia lingüística y marcado de agua (artículo 50)",
+      ],
+    },
+    UK_AI_GOVERNANCE: {
+      name: "Principios de Regulación Pro-Innovación de la IA del Reino Unido (DSIT, 2023)",
+      jurisdiction: "Reino Unido",
+      focus_areas: [
+        "Seguridad, protección y robustez",
+        "Transparencia y explicabilidad adecuadas",
+        "Equidad entre variedades lingüísticas",
+        "Rendición de cuentas y gobernanza",
+        "Impugnabilidad y reparación",
+      ],
+    },
+    COE_AI_CONVENTION: {
+      name: "Convenio Marco sobre IA del Consejo de Europa (CETS n.º 225, 2024)",
+      jurisdiction: "Consejo de Europa (Tratado Internacional)",
+      focus_areas: [
+        "Derechos humanos, democracia y Estado de derecho",
+        "Igualdad y no discriminación (artículo 10)",
+        "Garantías procesales y recursos efectivos (artículos 14-15)",
+        "Privacidad y gobernanza de datos (artículo 11)",
+      ],
+    },
+    NIST_AI_RMF: {
+      name: "Marco de Gestión de Riesgos de IA del NIST 1.0 (NIST AI 100-1)",
+      jurisdiction: "Estados Unidos",
+      focus_areas: [
+        "Funciones GOVERN, MAP, MEASURE y MANAGE",
+        "Validez, fiabilidad y seguridad",
+        "Rendición de cuentas, transparencia y explicabilidad",
+        "Gestión de sesgos perjudiciales",
+      ],
+    },
+    COLORADO_AI_ACT: {
+      name: "Ley de Inteligencia Artificial de Colorado (SB 24-205, 2024)",
+      jurisdiction: "Estados Unidos (Colorado)",
+      focus_areas: [
+        "Deber de diligencia razonable frente a la discriminación algorítmica",
+        "Decisiones trascendentales (empleo, sanidad, ámbito jurídico)",
+        "Aviso al consumidor y explicaciones de decisiones adversas",
+        "Derecho a revisión humana y evaluaciones de impacto anuales",
+      ],
+    },
+    BRAZIL_PL_2338: {
+      name: "Proyecto de Ley de IA de Brasil (PL 2338/2023)",
+      jurisdiction: "Brasil",
+      focus_areas: [
+        "Prohibiciones por riesgo excesivo",
+        "Clasificación de alto riesgo",
+        "Evaluación de impacto algorítmico",
+        "No discriminación",
+      ],
+    },
+    PERU_AI_LAW_31814: {
+      name: "Ley de Inteligencia Artificial de Perú (Ley n.º 31814, 2023)",
+      jurisdiction: "Perú",
+      focus_areas: [
+        "Gobernanza de IA basada en riesgos",
+        "Derechos fundamentales y no discriminación",
+        "Supervisión humana y transparencia ciudadana",
+        "Gobernanza de datos personales",
+      ],
+    },
+    KOREA_AI_BASIC_ACT: {
+      name: "Ley Básica de Inteligencia Artificial de Corea del Sur",
+      jurisdiction: "República de Corea",
+      focus_areas: [
+        "Aviso de uso de IA y etiquetado de contenido generativo",
+        "Explicación de resultados de alto impacto",
+        "Supervisión humana de la IA de alto impacto",
+        "Equidad en los resultados",
+      ],
+    },
+    CHINA_AI_REGULATIONS: {
+      name: "Normativa de IA Generativa, Síntesis Profunda y Etiquetado de China",
+      jurisdiction: "República Popular China",
+      focus_areas: [
+        "Etiquetado de contenido sintético",
+        "Datos de entrenamiento lícitos",
+        "Seguridad de contenidos",
+        "No discriminación",
+      ],
+    },
+    JAPAN_AI_ACT: {
+      name: "Ley de Promoción de la IA de Japón (2025) y Directrices Empresariales",
+      jurisdiction: "Japón",
+      focus_areas: [
+        "Enfoque centrado en las personas y seguridad",
+        "Equidad",
+        "Transparencia ante las partes interesadas",
+        "Rendición de cuentas y trazabilidad",
+      ],
+    },
+    SINGAPORE_AI_GOVERNANCE: {
+      name: "Marco Modelo de Gobernanza de IA de Singapur (incl. IA Generativa)",
+      jurisdiction: "Singapur",
+      focus_areas: [
+        "Gobernanza interna",
+        "Intervención humana proporcional al riesgo",
+        "Gestión operativa y minimización de sesgos",
+        "Comunicación con las partes interesadas",
+      ],
+    },
+    INDIA_DPDP_AI: {
+      name: "Ley de Protección de Datos Personales Digitales de India de 2023 (aplicada a IA)",
+      jurisdiction: "India",
+      focus_areas: [
+        "Consentimiento lícito y aviso informativo",
+        "Exactitud de los datos en decisiones automatizadas",
+        "Derechos de rectificación, supresión y reclamación",
+      ],
+    },
+    AU_CONTINENTAL_AI: {
+      name: "Estrategia Continental de Inteligencia Artificial de la Unión Africana (2024)",
+      jurisdiction: "Unión Africana",
+      focus_areas: [
+        "Inclusión lingüística y cultural de variedades infrarrepresentadas",
+        "Soberanía de datos y alineación con el Convenio de Malabo",
+        "Supervisión centrada en las personas y derechos fundamentales",
+        "Transparencia ante las partes interesadas",
+      ],
+    },
+    IEEE_7000_SERIES: {
+      name: "Normas IEEE 7000-2021 e IEEE 7001-2021",
+      jurisdiction: "Internacional",
+      focus_areas: [
+        "Diseño de sistemas guiado por valores éticos",
+        "Bienestar de las partes interesadas y prevención de daños",
+        "Transparencia algorítmica multinivel",
+        "Equidad procedimental entre dialectos demográficos",
+      ],
+    },
+    ISO_IEC_42001: {
+      name: "ISO/IEC 42001:2023 Sistema de Gestión de la Inteligencia Artificial (AIMS)",
+      jurisdiction: "Internacional (ISO/IEC)",
+      focus_areas: [
+        "Ciclo de vida certificable de sistemas de gestión de IA",
+        "Evaluación de impacto de sistemas de IA (cláusula 6.1.4)",
+        "Procedencia de datos y controles de calidad (Anexo A.7)",
+        "Supervisión humana y documentación para partes interesadas (Anexo A.8-A.9)",
+      ],
+    },
   },
   fr: {
-    EU_AI_ACT: { name: "Règlement européen sur l’intelligence artificielle (Règlement (UE) 2024/1689)", jurisdiction: "Union européenne" },
-    UK_AI_GOVERNANCE: { name: "Principes britanniques de régulation pro-innovation de l’IA (DSIT, 2023)", jurisdiction: "Royaume-Uni" },
-    COE_AI_CONVENTION: { name: "Convention-cadre du Conseil de l’Europe sur l’IA (STCE n° 225, 2024)", jurisdiction: "Conseil de l’Europe (Traité international)" },
-    NIST_AI_RMF: { name: "Cadre de gestion des risques liés à l’IA du NIST 1.0 (NIST AI 100-1)", jurisdiction: "États-Unis" },
-    COLORADO_AI_ACT: { name: "Loi du Colorado sur l’intelligence artificielle (SB 24-205, 2024)", jurisdiction: "États-Unis (Colorado)" },
-    BRAZIL_PL_2338: { name: "Projet de loi brésilien sur l’IA (PL 2338/2023)", jurisdiction: "Brésil" },
-    PERU_AI_LAW_31814: { name: "Loi péruvienne sur l’intelligence artificielle (Loi n° 31814, 2023)", jurisdiction: "Pérou" },
-    KOREA_AI_BASIC_ACT: { name: "Loi fondamentale sur l’intelligence artificielle de Corée du Sud", jurisdiction: "République de Corée" },
-    CHINA_AI_REGULATIONS: { name: "Réglementation chinoise sur l’IA générative, la synthèse profonde et l’étiquetage", jurisdiction: "République populaire de Chine" },
-    JAPAN_AI_ACT: { name: "Loi japonaise de promotion de l’IA (2025) et lignes directrices sectorielles", jurisdiction: "Japon" },
-    SINGAPORE_AI_GOVERNANCE: { name: "Cadre modèle de gouvernance de l’IA de Singapour (y compris l’IA générative)", jurisdiction: "Singapour" },
-    INDIA_DPDP_AI: { name: "Loi indienne sur la protection des données personnelles numériques de 2023 (appliquée à l’IA)", jurisdiction: "Inde" },
-    AU_CONTINENTAL_AI: { name: "Stratégie continentale de l’Union africaine sur l’intelligence artificielle (2024)", jurisdiction: "Union africaine" },
-    IEEE_7000_SERIES: { name: "Normes IEEE 7000-2021 et IEEE 7001-2021", jurisdiction: "International" },
-    ISO_IEC_42001: { name: "ISO/IEC 42001:2023 Système de management de l’intelligence artificielle (AIMS)", jurisdiction: "International (ISO/IEC)" },
+    EU_AI_ACT: {
+      name: "Règlement européen sur l’intelligence artificielle (Règlement (UE) 2024/1689)",
+      jurisdiction: "Union européenne",
+      focus_areas: [
+        "Pratiques d’IA interdites",
+        "Linguistique computationnelle à haut risque (Annexe III)",
+        "Gouvernance des données et non-discrimination dialectale (article 10)",
+        "Transparence linguistique et tatouage numérique (article 50)",
+      ],
+    },
+    UK_AI_GOVERNANCE: {
+      name: "Principes britanniques de régulation pro-innovation de l’IA (DSIT, 2023)",
+      jurisdiction: "Royaume-Uni",
+      focus_areas: [
+        "Sûreté, sécurité et robustesse",
+        "Transparence et explicabilité appropriées",
+        "Équité entre variétés linguistiques",
+        "Responsabilité et gouvernance",
+        "Contestabilité et voies de recours",
+      ],
+    },
+    COE_AI_CONVENTION: {
+      name: "Convention-cadre du Conseil de l’Europe sur l’IA (STCE n° 225, 2024)",
+      jurisdiction: "Conseil de l’Europe (Traité international)",
+      focus_areas: [
+        "Droits humains, démocratie et État de droit",
+        "Égalité et non-discrimination (article 10)",
+        "Garanties procédurales et recours effectifs (articles 14-15)",
+        "Vie privée et gouvernance des données (article 11)",
+      ],
+    },
+    NIST_AI_RMF: {
+      name: "Cadre de gestion des risques liés à l’IA du NIST 1.0 (NIST AI 100-1)",
+      jurisdiction: "États-Unis",
+      focus_areas: [
+        "Fonctions GOVERN, MAP, MEASURE et MANAGE",
+        "Validité, fiabilité et sûreté",
+        "Responsabilité, transparence et explicabilité",
+        "Gestion des biais préjudiciables",
+      ],
+    },
+    COLORADO_AI_ACT: {
+      name: "Loi du Colorado sur l’intelligence artificielle (SB 24-205, 2024)",
+      jurisdiction: "États-Unis (Colorado)",
+      focus_areas: [
+        "Devoir de diligence raisonnable contre la discrimination algorithmique",
+        "Décisions à fort impact (emploi, santé, domaine juridique)",
+        "Information du consommateur et explication des décisions défavorables",
+        "Droit à une révision humaine et analyses d’impact annuelles",
+      ],
+    },
+    BRAZIL_PL_2338: {
+      name: "Projet de loi brésilien sur l’IA (PL 2338/2023)",
+      jurisdiction: "Brésil",
+      focus_areas: [
+        "Interdictions liées aux risques excessifs",
+        "Classification des systèmes à haut risque",
+        "Évaluation d’impact algorithmique",
+        "Non-discrimination",
+      ],
+    },
+    PERU_AI_LAW_31814: {
+      name: "Loi péruvienne sur l’intelligence artificielle (Loi n° 31814, 2023)",
+      jurisdiction: "Pérou",
+      focus_areas: [
+        "Gouvernance de l’IA fondée sur les risques",
+        "Droits fondamentaux et non-discrimination",
+        "Supervision humaine et transparence citoyenne",
+        "Gouvernance des données personnelles",
+      ],
+    },
+    KOREA_AI_BASIC_ACT: {
+      name: "Loi fondamentale sur l’intelligence artificielle de Corée du Sud",
+      jurisdiction: "République de Corée",
+      focus_areas: [
+        "Notification d’usage de l’IA et étiquetage des contenus génératifs",
+        "Explication des résultats à fort impact",
+        "Supervision humaine de l’IA à fort impact",
+        "Équité des résultats",
+      ],
+    },
+    CHINA_AI_REGULATIONS: {
+      name: "Réglementation chinoise sur l’IA générative, la synthèse profonde et l’étiquetage",
+      jurisdiction: "République populaire de Chine",
+      focus_areas: [
+        "Étiquetage des contenus synthétiques",
+        "Licéité des données d’entraînement",
+        "Sécurité des contenus",
+        "Non-discrimination",
+      ],
+    },
+    JAPAN_AI_ACT: {
+      name: "Loi japonaise de promotion de l’IA (2025) et lignes directrices sectorielles",
+      jurisdiction: "Japon",
+      focus_areas: [
+        "Approche centrée sur l’humain et sûreté",
+        "Équité",
+        "Transparence envers les parties prenantes",
+        "Responsabilité et traçabilité",
+      ],
+    },
+    SINGAPORE_AI_GOVERNANCE: {
+      name: "Cadre modèle de gouvernance de l’IA de Singapour (y compris l’IA générative)",
+      jurisdiction: "Singapour",
+      focus_areas: [
+        "Gouvernance interne",
+        "Intervention humaine proportionnée au risque",
+        "Gestion opérationnelle et réduction des biais",
+        "Communication avec les parties prenantes",
+      ],
+    },
+    INDIA_DPDP_AI: {
+      name: "Loi indienne sur la protection des données personnelles numériques de 2023 (appliquée à l’IA)",
+      jurisdiction: "Inde",
+      focus_areas: [
+        "Consentement licite et notice d’information",
+        "Exactitude des données pour les décisions automatisées",
+        "Droits de rectification, d’effacement et de réclamation",
+      ],
+    },
+    AU_CONTINENTAL_AI: {
+      name: "Stratégie continentale de l’Union africaine sur l’intelligence artificielle (2024)",
+      jurisdiction: "Union africaine",
+      focus_areas: [
+        "Inclusion linguistique et culturelle des variétés sous-représentées",
+        "Souveraineté des données et alignement sur la Convention de Malabo",
+        "Supervision centrée sur l’humain et droits fondamentaux",
+        "Transparence envers les parties prenantes",
+      ],
+    },
+    IEEE_7000_SERIES: {
+      name: "Normes IEEE 7000-2021 et IEEE 7001-2021",
+      jurisdiction: "International",
+      focus_areas: [
+        "Conception de systèmes guidée par les valeurs éthiques",
+        "Bien-être des parties prenantes et prévention des préjudices",
+        "Transparence algorithmique multiniveau",
+        "Équité procédurale entre dialectes démographiques",
+      ],
+    },
+    ISO_IEC_42001: {
+      name: "ISO/IEC 42001:2023 Système de management de l’intelligence artificielle (AIMS)",
+      jurisdiction: "International (ISO/IEC)",
+      focus_areas: [
+        "Cycle de vie certifiable de management de l’IA",
+        "Évaluation d’impact des systèmes d’IA (clause 6.1.4)",
+        "Provenance des données et contrôles de qualité (Annexe A.7)",
+        "Supervision humaine et documentation pour les parties prenantes (Annexe A.8-A.9)",
+      ],
+    },
   },
   de: {
-    EU_AI_ACT: { name: "EU-Verordnung über künstliche Intelligenz (Verordnung (EU) 2024/1689)", jurisdiction: "Europäische Union" },
-    UK_AI_GOVERNANCE: { name: "Britische Grundsätze einer innovationsfreundlichen KI-Regulierung (DSIT, 2023)", jurisdiction: "Vereinigtes Königreich" },
-    COE_AI_CONVENTION: { name: "Rahmenübereinkommen des Europarats über KI (SEV Nr. 225, 2024)", jurisdiction: "Europarat (Völkerrechtlicher Vertrag)" },
-    NIST_AI_RMF: { name: "NIST-KI-Risikomanagementrahmen 1.0 (NIST AI 100-1)", jurisdiction: "Vereinigte Staaten" },
-    COLORADO_AI_ACT: { name: "KI-Gesetz von Colorado (SB 24-205, 2024)", jurisdiction: "Vereinigte Staaten (Colorado)" },
-    BRAZIL_PL_2338: { name: "Brasilianischer KI-Gesetzentwurf (PL 2338/2023)", jurisdiction: "Brasilien" },
-    PERU_AI_LAW_31814: { name: "Peruanisches KI-Gesetz (Gesetz Nr. 31814, 2023)", jurisdiction: "Peru" },
-    KOREA_AI_BASIC_ACT: { name: "Südkoreanisches KI-Rahmengesetz (AI Basic Act)", jurisdiction: "Republik Korea" },
-    CHINA_AI_REGULATIONS: { name: "Chinesische Vorschriften für generative KI, tiefe Synthese und Kennzeichnung", jurisdiction: "Volksrepublik China" },
-    JAPAN_AI_ACT: { name: "Japanisches KI-Förderungsgesetz (2025) und Unternehmensleitlinien", jurisdiction: "Japan" },
-    SINGAPORE_AI_GOVERNANCE: { name: "Modellrahmen für KI-Governance von Singapur (einschl. generativer KI)", jurisdiction: "Singapur" },
-    INDIA_DPDP_AI: { name: "Indisches Gesetz zum Schutz digitaler personenbezogener Daten 2023 (KI-Bezug)", jurisdiction: "Indien" },
-    AU_CONTINENTAL_AI: { name: "Kontinentale KI-Strategie der Afrikanischen Union (2024)", jurisdiction: "Afrikanische Union" },
-    IEEE_7000_SERIES: { name: "Normen IEEE 7000-2021 und IEEE 7001-2021", jurisdiction: "International" },
-    ISO_IEC_42001: { name: "ISO/IEC 42001:2023 Managementsystem für künstliche Intelligenz (AIMS)", jurisdiction: "International (ISO/IEC)" },
+    EU_AI_ACT: {
+      name: "EU-Verordnung über künstliche Intelligenz (Verordnung (EU) 2024/1689)",
+      jurisdiction: "Europäische Union",
+      focus_areas: [
+        "Verbotene KI-Praktiken",
+        "Hochrisiko-Computerlinguistik (Anhang III)",
+        "Daten-Governance und dialektale Nichtdiskriminierung (Artikel 10)",
+        "Sprachliche Transparenz und Wasserzeichen (Artikel 50)",
+      ],
+    },
+    UK_AI_GOVERNANCE: {
+      name: "Britische Grundsätze einer innovationsfreundlichen KI-Regulierung (DSIT, 2023)",
+      jurisdiction: "Vereinigtes Königreich",
+      focus_areas: [
+        "Sicherheit, Schutz und Robustheit",
+        "Angemessene Transparenz und Erklärbarkeit",
+        "Fairness über Sprachvarietäten hinweg",
+        "Rechenschaftspflicht und Governance",
+        "Anfechtbarkeit und Rechtsbehelfe",
+      ],
+    },
+    COE_AI_CONVENTION: {
+      name: "Rahmenübereinkommen des Europarats über KI (SEV Nr. 225, 2024)",
+      jurisdiction: "Europarat (Völkerrechtlicher Vertrag)",
+      focus_areas: [
+        "Menschenrechte, Demokratie und Rechtsstaatlichkeit",
+        "Gleichbehandlung und Nichtdiskriminierung (Artikel 10)",
+        "Verfahrensgarantien und wirksame Rechtsbehelfe (Artikel 14–15)",
+        "Datenschutz und Daten-Governance (Artikel 11)",
+      ],
+    },
+    NIST_AI_RMF: {
+      name: "NIST-KI-Risikomanagementrahmen 1.0 (NIST AI 100-1)",
+      jurisdiction: "Vereinigte Staaten",
+      focus_areas: [
+        "Funktionen GOVERN, MAP, MEASURE und MANAGE",
+        "Validität, Zuverlässigkeit und Sicherheit",
+        "Rechenschaftspflicht, Transparenz und Erklärbarkeit",
+        "Steuerung schädlicher Verzerrungen",
+      ],
+    },
+    COLORADO_AI_ACT: {
+      name: "KI-Gesetz von Colorado (SB 24-205, 2024)",
+      jurisdiction: "Vereinigte Staaten (Colorado)",
+      focus_areas: [
+        "Angemessene Sorgfaltspflicht gegen algorithmische Diskriminierung",
+        "Folgenreiche Entscheidungen (Beschäftigung, Gesundheit, Recht)",
+        "Verbraucherhinweise und Begründung nachteiliger Entscheidungen",
+        "Recht auf menschliche Überprüfung und jährliche Folgenabschätzungen",
+      ],
+    },
+    BRAZIL_PL_2338: {
+      name: "Brasilianischer KI-Gesetzentwurf (PL 2338/2023)",
+      jurisdiction: "Brasilien",
+      focus_areas: [
+        "Verbote bei übermäßigem Risiko",
+        "Hochrisiko-Einstufung",
+        "Algorithmische Folgenabschätzung",
+        "Nichtdiskriminierung",
+      ],
+    },
+    PERU_AI_LAW_31814: {
+      name: "Peruanisches KI-Gesetz (Gesetz Nr. 31814, 2023)",
+      jurisdiction: "Peru",
+      focus_areas: [
+        "Risikobasierte KI-Governance",
+        "Grundrechte und Nichtdiskriminierung",
+        "Menschliche Aufsicht und Bürgertransparenz",
+        "Governance personenbezogener Daten",
+      ],
+    },
+    KOREA_AI_BASIC_ACT: {
+      name: "Südkoreanisches KI-Rahmengesetz (AI Basic Act)",
+      jurisdiction: "Republik Korea",
+      focus_areas: [
+        "KI-Nutzungshinweis und Kennzeichnung generativer Inhalte",
+        "Erläuterung von Ergebnissen mit hoher Auswirkung",
+        "Menschliche Aufsicht bei KI mit hoher Auswirkung",
+        "Fairness der Ergebnisse",
+      ],
+    },
+    CHINA_AI_REGULATIONS: {
+      name: "Chinesische Vorschriften für generative KI, tiefe Synthese und Kennzeichnung",
+      jurisdiction: "Volksrepublik China",
+      focus_areas: [
+        "Kennzeichnung synthetischer Inhalte",
+        "Rechtmäßige Trainingsdaten",
+        "Inhaltssicherheit",
+        "Nichtdiskriminierung",
+      ],
+    },
+    JAPAN_AI_ACT: {
+      name: "Japanisches KI-Förderungsgesetz (2025) und Unternehmensleitlinien",
+      jurisdiction: "Japan",
+      focus_areas: [
+        "Menschenzentrierung und Sicherheit",
+        "Fairness",
+        "Transparenz gegenüber Interessenträgern",
+        "Rechenschaftspflicht und Nachvollziehbarkeit",
+      ],
+    },
+    SINGAPORE_AI_GOVERNANCE: {
+      name: "Modellrahmen für KI-Governance von Singapur (einschl. generativer KI)",
+      jurisdiction: "Singapur",
+      focus_areas: [
+        "Interne Governance",
+        "Risikoproportionale menschliche Beteiligung",
+        "Betriebsmanagement und Verzerrungsminimierung",
+        "Kommunikation mit Interessenträgern",
+      ],
+    },
+    INDIA_DPDP_AI: {
+      name: "Indisches Gesetz zum Schutz digitaler personenbezogener Daten 2023 (KI-Bezug)",
+      jurisdiction: "Indien",
+      focus_areas: [
+        "Rechtmäßige Einwilligung und Informationspflicht",
+        "Datenrichtigkeit bei automatisierten Entscheidungen",
+        "Berichtigungs-, Löschungs- und Beschwerderechte",
+      ],
+    },
+    AU_CONTINENTAL_AI: {
+      name: "Kontinentale KI-Strategie der Afrikanischen Union (2024)",
+      jurisdiction: "Afrikanische Union",
+      focus_areas: [
+        "Sprachliche und kulturelle Inklusion unterrepräsentierter Varietäten",
+        "Datensouveränität und Ausrichtung an der Malabo-Konvention",
+        "Menschenzentrierte Aufsicht und Grundrechte",
+        "Transparenz gegenüber Interessenträgern",
+      ],
+    },
+    IEEE_7000_SERIES: {
+      name: "Normen IEEE 7000-2021 und IEEE 7001-2021",
+      jurisdiction: "International",
+      focus_areas: [
+        "Wertorientierte ethische Systemgestaltung",
+        "Wohlergehen der Betroffenen und Schadensvermeidung",
+        "Mehrstufige algorithmische Transparenz",
+        "Verfahrensgerechtigkeit über demografische Dialekte hinweg",
+      ],
+    },
+    ISO_IEC_42001: {
+      name: "ISO/IEC 42001:2023 Managementsystem für künstliche Intelligenz (AIMS)",
+      jurisdiction: "International (ISO/IEC)",
+      focus_areas: [
+        "Zertifizierbarer KI-Managementsystem-Lebenszyklus",
+        "KI-System-Folgenabschätzung (Abschnitt 6.1.4)",
+        "Datenherkunft und Qualitätskontrollen (Anhang A.7)",
+        "Menschliche Aufsicht und Dokumentation für Interessenträger (Anhang A.8–A.9)",
+      ],
+    },
   },
 };
 
@@ -833,7 +1241,12 @@ export function localizeFrameworkInfo(fw: FrameworkInfo, lang: Language): Framew
   if (lang === "en") return fw;
   const localized = FRAMEWORKS[lang]?.[fw.id];
   if (!localized) return fw;
-  return { ...fw, name: localized.name, jurisdiction: localized.jurisdiction };
+  return {
+    ...fw,
+    name: localized.name,
+    jurisdiction: localized.jurisdiction,
+    focus_areas: localized.focus_areas,
+  };
 }
 
 export function localizeReferenceFramework(
