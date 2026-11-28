@@ -13,8 +13,7 @@ import { escapeHtml, isSafeHttpsUrl } from "../utils/escape_html.ts";
 
 interface TerritoryDef {
   id: string;
-  nameEn: string;
-  nameEs: string;
+  names: Record<Language, string>;
   path?: string;
   labelX?: number;
   labelY?: number;
@@ -67,8 +66,7 @@ const BACKDROP_LANDMASSES: string[] = [
 const TERRITORIES: TerritoryDef[] = [
   {
     id: "CA",
-    nameEn: "Canada",
-    nameEs: "Canadá",
+    names: { en: "Canada", es: "Canadá", fr: "Canada", de: "Kanada" },
     path: "M 105,54 L 278,50 L 298,108 L 245,124 L 122,124 L 95,96 Z",
     labelX: 192,
     labelY: 94,
@@ -76,8 +74,7 @@ const TERRITORIES: TerritoryDef[] = [
   },
   {
     id: "US",
-    nameEn: "United States",
-    nameEs: "Estados Unidos",
+    names: { en: "United States", es: "Estados Unidos", fr: "États-Unis", de: "Vereinigte Staaten" },
     path: "M 122,124 L 272,124 L 266,162 L 235,178 L 166,174 L 124,154 Z",
     labelX: 194,
     labelY: 152,
@@ -85,8 +82,7 @@ const TERRITORIES: TerritoryDef[] = [
   },
   {
     id: "CO",
-    nameEn: "Colombia",
-    nameEs: "Colombia",
+    names: { en: "Colombia", es: "Colombia", fr: "Colombie", de: "Kolumbien" },
     path: "M 236,226 L 264,226 L 268,256 L 238,258 Z",
     labelX: 251,
     labelY: 245,
@@ -94,8 +90,7 @@ const TERRITORIES: TerritoryDef[] = [
   },
   {
     id: "PE",
-    nameEn: "Peru",
-    nameEs: "Perú",
+    names: { en: "Peru", es: "Perú", fr: "Pérou", de: "Peru" },
     path: "M 228,258 L 258,258 L 262,306 L 236,306 Z",
     labelX: 244,
     labelY: 285,
@@ -103,8 +98,7 @@ const TERRITORIES: TerritoryDef[] = [
   },
   {
     id: "BR",
-    nameEn: "Brazil",
-    nameEs: "Brasil",
+    names: { en: "Brazil", es: "Brasil", fr: "Brésil", de: "Brasilien" },
     path: "M 264,244 L 324,252 L 348,292 L 324,344 L 278,342 L 262,296 Z",
     labelX: 302,
     labelY: 298,
@@ -112,8 +106,7 @@ const TERRITORIES: TerritoryDef[] = [
   },
   {
     id: "CL",
-    nameEn: "Chile",
-    nameEs: "Chile",
+    names: { en: "Chile", es: "Chile", fr: "Chili", de: "Chile" },
     path: "M 244,310 L 260,310 L 264,412 L 248,412 Z",
     labelX: 254,
     labelY: 365,
@@ -121,8 +114,7 @@ const TERRITORIES: TerritoryDef[] = [
   },
   {
     id: "UK",
-    nameEn: "United Kingdom",
-    nameEs: "Reino Unido",
+    names: { en: "United Kingdom", es: "Reino Unido", fr: "Royaume-Uni", de: "Vereinigtes Königreich" },
     path: "M 456,92 L 478,90 L 480,122 L 458,124 Z",
     labelX: 468,
     labelY: 109,
@@ -130,8 +122,7 @@ const TERRITORIES: TerritoryDef[] = [
   },
   {
     id: "EU",
-    nameEn: "European Union",
-    nameEs: "Unión Europea",
+    names: { en: "European Union", es: "Unión Europea", fr: "Union européenne", de: "Europäische Union" },
     path: "M 484,84 L 560,78 L 568,144 L 484,148 Z",
     labelX: 526,
     labelY: 114,
@@ -139,8 +130,7 @@ const TERRITORIES: TerritoryDef[] = [
   },
   {
     id: "ES",
-    nameEn: "Spain",
-    nameEs: "España",
+    names: { en: "Spain", es: "España", fr: "Espagne", de: "Spanien" },
     path: "M 460,136 L 492,136 L 490,158 L 460,158 Z",
     labelX: 475,
     labelY: 150,
@@ -148,8 +138,7 @@ const TERRITORIES: TerritoryDef[] = [
   },
   {
     id: "CH",
-    nameEn: "Switzerland",
-    nameEs: "Suiza",
+    names: { en: "Switzerland", es: "Suiza", fr: "Suisse", de: "Schweiz" },
     path: "M 500,124 L 518,124 L 518,136 L 500,136 Z",
     labelX: 509,
     labelY: 132,
@@ -157,8 +146,7 @@ const TERRITORIES: TerritoryDef[] = [
   },
   {
     id: "IT",
-    nameEn: "Italy",
-    nameEs: "Italia",
+    names: { en: "Italy", es: "Italia", fr: "Italie", de: "Italien" },
     path: "M 516,136 L 538,136 L 544,164 L 522,164 Z",
     labelX: 530,
     labelY: 152,
@@ -166,8 +154,7 @@ const TERRITORIES: TerritoryDef[] = [
   },
   {
     id: "NG",
-    nameEn: "Nigeria",
-    nameEs: "Nigeria",
+    names: { en: "Nigeria", es: "Nigeria", fr: "Nigeria", de: "Nigeria" },
     path: "M 494,216 L 524,216 L 526,244 L 496,246 Z",
     labelX: 510,
     labelY: 233,
@@ -175,8 +162,7 @@ const TERRITORIES: TerritoryDef[] = [
   },
   {
     id: "RW",
-    nameEn: "Rwanda",
-    nameEs: "Ruanda",
+    names: { en: "Rwanda", es: "Ruanda", fr: "Rwanda", de: "Ruanda" },
     path: "M 556,252 L 572,252 L 572,268 L 556,268 Z",
     labelX: 564,
     labelY: 262,
@@ -184,8 +170,7 @@ const TERRITORIES: TerritoryDef[] = [
   },
   {
     id: "KE",
-    nameEn: "Kenya",
-    nameEs: "Kenia",
+    names: { en: "Kenya", es: "Kenia", fr: "Kenya", de: "Kenia" },
     path: "M 574,242 L 600,242 L 600,272 L 574,272 Z",
     labelX: 587,
     labelY: 260,
@@ -193,8 +178,7 @@ const TERRITORIES: TerritoryDef[] = [
   },
   {
     id: "ZA",
-    nameEn: "South Africa",
-    nameEs: "Sudáfrica",
+    names: { en: "South Africa", es: "Sudáfrica", fr: "Afrique du Sud", de: "Südafrika" },
     path: "M 514,344 L 564,342 L 556,386 L 516,384 Z",
     labelX: 538,
     labelY: 368,
@@ -202,8 +186,7 @@ const TERRITORIES: TerritoryDef[] = [
   },
   {
     id: "IN",
-    nameEn: "India",
-    nameEs: "India",
+    names: { en: "India", es: "India", fr: "Inde", de: "Indien" },
     path: "M 678,176 L 732,176 L 718,242 L 692,242 Z",
     labelX: 705,
     labelY: 210,
@@ -211,8 +194,7 @@ const TERRITORIES: TerritoryDef[] = [
   },
   {
     id: "CN",
-    nameEn: "China",
-    nameEs: "China",
+    names: { en: "China", es: "China", fr: "Chine", de: "China" },
     path: "M 718,120 L 832,116 L 838,194 L 748,198 L 716,166 Z",
     labelX: 780,
     labelY: 160,
@@ -220,8 +202,7 @@ const TERRITORIES: TerritoryDef[] = [
   },
   {
     id: "KR",
-    nameEn: "South Korea",
-    nameEs: "Corea del Sur",
+    names: { en: "South Korea", es: "Corea del Sur", fr: "Corée du Sud", de: "Südkorea" },
     path: "M 844,142 L 864,142 L 864,168 L 844,168 Z",
     labelX: 854,
     labelY: 158,
@@ -229,8 +210,7 @@ const TERRITORIES: TerritoryDef[] = [
   },
   {
     id: "JP",
-    nameEn: "Japan",
-    nameEs: "Japón",
+    names: { en: "Japan", es: "Japón", fr: "Japon", de: "Japan" },
     path: "M 874,128 L 904,124 L 900,174 L 872,174 Z",
     labelX: 888,
     labelY: 154,
@@ -238,8 +218,7 @@ const TERRITORIES: TerritoryDef[] = [
   },
   {
     id: "TW",
-    nameEn: "Taiwan",
-    nameEs: "Taiwán",
+    names: { en: "Taiwan", es: "Taiwán", fr: "Taïwan", de: "Taiwan" },
     path: "M 838,192 L 854,192 L 854,212 L 838,212 Z",
     labelX: 846,
     labelY: 205,
@@ -247,8 +226,7 @@ const TERRITORIES: TerritoryDef[] = [
   },
   {
     id: "SG",
-    nameEn: "Singapore / ASEAN",
-    nameEs: "Singapur / ASEAN",
+    names: { en: "Singapore / ASEAN", es: "Singapur / ASEAN", fr: "Singapour / ASEAN", de: "Singapur / ASEAN" },
     path: "M 776,246 L 808,246 L 808,270 L 776,270 Z",
     labelX: 792,
     labelY: 261,
@@ -256,8 +234,7 @@ const TERRITORIES: TerritoryDef[] = [
   },
   {
     id: "AU",
-    nameEn: "Australia",
-    nameEs: "Australia",
+    names: { en: "Australia", es: "Australia", fr: "Australie", de: "Australien" },
     path: "M 800,312 L 892,308 L 910,370 L 856,390 L 800,362 Z",
     labelX: 854,
     labelY: 350,
@@ -265,8 +242,7 @@ const TERRITORIES: TerritoryDef[] = [
   },
   {
     id: "NZ",
-    nameEn: "New Zealand",
-    nameEs: "Nueva Zelanda",
+    names: { en: "New Zealand", es: "Nueva Zelanda", fr: "Nouvelle-Zélande", de: "Neuseeland" },
     path: "M 928,374 L 954,368 L 950,412 L 924,412 Z",
     labelX: 940,
     labelY: 394,
@@ -274,8 +250,12 @@ const TERRITORIES: TerritoryDef[] = [
   },
   {
     id: "INTL",
-    nameEn: "International & Continental",
-    nameEs: "Internacional y Continental",
+    names: {
+      en: "International & Continental",
+      es: "Internacional y continental",
+      fr: "International et continental",
+      de: "International und kontinental",
+    },
     frameworkIds: [
       "IEEE_7000_SERIES",
       "ISO_IEC_42001",
@@ -404,7 +384,7 @@ export class WorldMapDashboardComponent {
       .map((t) => {
         const binding = this.resolveTerritoryBinding(t, unified);
         const isSelected = t.id === selectedTerritoryId;
-        const label = lang === "es" ? t.nameEs : t.nameEn;
+        const label = t.names[lang] ?? t.names.en;
         const count = t.frameworkIds.filter((id) => unified.has(id)).length;
         const bindingClass = binding ? `world-country-${binding.toLowerCase()}` : "world-country-empty";
         const ariaLabel = `${label} (${count})`;
@@ -529,7 +509,7 @@ export class WorldMapDashboardComponent {
               <h3 class="section-heading">
                 ${
                   selectedTerritory
-                    ? escapeHtml(lang === "es" ? selectedTerritory.nameEs : selectedTerritory.nameEn)
+                    ? escapeHtml(selectedTerritory.names[lang] ?? selectedTerritory.names.en)
                     : getTranslation("kpiTotalFrameworks", lang)
                 }
                 <span class="meta-chip tabular-num">${displayedEntries.length}</span>
