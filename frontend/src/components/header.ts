@@ -1,8 +1,15 @@
-/** EN: Minimalist header component with dynamic language switcher and architecture status badge. | ES: Componente de cabecera minimalista con selector de idioma dinamico y distintivo de estado de arquitectura. */
+/** EN: Minimalist header component with 4-language formal switcher (EN / ES / FR / DE) and architecture status badge. | ES: Componente de cabecera minimalista con selector formal de 4 idiomas (EN / ES / FR / DE) y distintivo de arquitectura. */
 
 import { getTranslation } from "../i18n/translations.ts";
 import { actions, appStore } from "../state/store.ts";
 import { Language } from "../types/index.ts";
+
+const SUPPORTED_LANGUAGES: { code: Language; label: string; ariaName: string }[] = [
+  { code: "en", label: "EN", ariaName: "English" },
+  { code: "es", label: "ES", ariaName: "Español" },
+  { code: "fr", label: "FR", ariaName: "Français" },
+  { code: "de", label: "DE", ariaName: "Deutsch" },
+];
 
 export class HeaderComponent {
   private container: HTMLElement;
@@ -37,8 +44,6 @@ export class HeaderComponent {
     const subtitle = getTranslation("appSubtitle", language);
     const badge = getTranslation("architectureBadge", language);
     const loadingLabel = getTranslation("loadingStatusText", language);
-    const toggleTarget: Language = language === "en" ? "es" : "en";
-    const toggleLabel = language === "en" ? "ESPAÑOL" : "ENGLISH";
 
     this.container.innerHTML = `
       <header class="app-header" role="banner">
@@ -54,25 +59,32 @@ export class HeaderComponent {
                 : ""
             }
             <span class="system-status" aria-label="Architecture Status">${badge}</span>
-            <button 
-              type="button" 
-              id="btn-toggle-lang" 
-              class="btn-lang-toggle" 
-              aria-label="Switch Language to ${toggleLabel}"
-            >
-              ${toggleLabel}
-            </button>
+            <div class="lang-switcher" role="group" aria-label="Language selector">
+              ${SUPPORTED_LANGUAGES.map(
+                (item) => `
+                <button
+                  type="button"
+                  class="btn-lang-option ${item.code === language ? "active" : ""}"
+                  data-lang="${item.code}"
+                  aria-pressed="${item.code === language ? "true" : "false"}"
+                  aria-label="${item.ariaName}"
+                >
+                  ${item.label}
+                </button>`,
+              ).join("")}
+            </div>
           </div>
         </div>
       </header>
     `;
 
-    // EN: Attach event listener for language toggling | ES: Adjuntar escuchador de eventos para alternancia de idioma
-    const toggleBtn = this.container.querySelector<HTMLButtonElement>("#btn-toggle-lang");
-    if (toggleBtn) {
-      toggleBtn.addEventListener("click", () => {
-        actions.setLanguage(toggleTarget);
+    this.container.querySelectorAll<HTMLButtonElement>(".btn-lang-option").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextLang = btn.getAttribute("data-lang") as Language | null;
+        if (nextLang && nextLang !== language) {
+          actions.setLanguage(nextLang);
+        }
       });
-    }
+    });
   }
 }

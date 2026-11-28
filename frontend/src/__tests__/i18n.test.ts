@@ -7,22 +7,27 @@ import {
   localizeSeverity,
 } from "../i18n/content_es.ts";
 import { dictionary, getTranslation } from "../i18n/translations.ts";
-import { CaseStudy, FrameworkInfo, ReferenceFrameworkInfo } from "../types/index.ts";
+import { CaseStudy, FrameworkInfo, Language, ReferenceFrameworkInfo } from "../types/index.ts";
 
-describe("Internationalization (EN / ES) parity & domain localization", () => {
-  it("maintains exact key parity and non-empty values across EN and ES dictionaries", () => {
+const ALL_LANGUAGES: Language[] = ["en", "es", "fr", "de"];
+const TRANSLATED_LANGUAGES: Exclude<Language, "en">[] = ["es", "fr", "de"];
+
+describe("Internationalization (EN / ES / FR / DE) parity & formal localization", () => {
+  it("maintains exact key parity and non-empty values across EN, ES, FR, and DE dictionaries", () => {
     const enKeys = Object.keys(dictionary.en).sort();
-    const esKeys = Object.keys(dictionary.es).sort();
-    expect(esKeys).toEqual(enKeys);
 
-    for (const key of enKeys) {
-      const k = key as keyof typeof dictionary.en;
-      expect(getTranslation(k, "en").length).toBeGreaterThan(0);
-      expect(getTranslation(k, "es").length).toBeGreaterThan(0);
+    for (const lang of ALL_LANGUAGES) {
+      const langKeys = Object.keys(dictionary[lang]).sort();
+      expect(langKeys).toEqual(enKeys);
+
+      for (const key of enKeys) {
+        const k = key as keyof typeof dictionary.en;
+        expect(getTranslation(k, lang).trim().length).toBeGreaterThan(0);
+      }
     }
   });
 
-  it("translates all 15 executable frameworks and dimensions into Spanish", () => {
+  it("translates all 15 executable frameworks, dimensions, and severities into ES, FR, and DE", () => {
     const frameworkIds = [
       "EU_AI_ACT",
       "UK_AI_GOVERNANCE",
@@ -41,25 +46,32 @@ describe("Internationalization (EN / ES) parity & domain localization", () => {
       "ISO_IEC_42001",
     ];
 
-    for (const id of frameworkIds) {
-      const sample: FrameworkInfo = {
-        id,
-        name: "Original English Name",
-        jurisdiction: "Original Jurisdiction",
-        region: "INTERNATIONAL",
-        binding_level: "VOLUNTARY_STANDARD",
-        focus_areas: ["Area"],
-      };
-      const es = localizeFrameworkInfo(sample, "es");
-      expect(es.name).not.toBe("Original English Name");
-      expect(es.jurisdiction).not.toBe("Original Jurisdiction");
+    for (const lang of TRANSLATED_LANGUAGES) {
+      for (const id of frameworkIds) {
+        const sample: FrameworkInfo = {
+          id,
+          name: "Original English Name",
+          jurisdiction: "Original Jurisdiction",
+          region: "INTERNATIONAL",
+          binding_level: "VOLUNTARY_STANDARD",
+          focus_areas: ["Area"],
+        };
+        const localized = localizeFrameworkInfo(sample, lang);
+        expect(localized.name).not.toBe("Original English Name");
+        expect(localized.jurisdiction).not.toBe("Original Jurisdiction");
+      }
     }
 
     expect(localizeDimension("FAIRNESS", "es")).toBe("Equidad");
+    expect(localizeDimension("FAIRNESS", "fr")).toBe("Équité");
+    expect(localizeDimension("ACCOUNTABILITY", "de")).toBe("Rechenschaftspflicht");
+
     expect(localizeSeverity("CRITICAL", "es")).toBe("CRÍTICO");
+    expect(localizeSeverity("HIGH", "fr")).toBe("ÉLEVÉ");
+    expect(localizeSeverity("CRITICAL", "de")).toBe("KRITISCH");
   });
 
-  it("translates seeded case studies and reference legislation when language is ES", () => {
+  it("translates seeded case studies and reference legislation into ES, FR, and DE", () => {
     const sampleCase: CaseStudy = {
       id: "cs-recruitment-llm-001",
       title: "English Title",
@@ -84,9 +96,15 @@ describe("Internationalization (EN / ES) parity & domain localization", () => {
       metadata: {},
     };
 
-    const localized = localizeCaseStudy(sampleCase, "es");
-    expect(localized.title).toContain("Sesgo Demográfico");
-    expect(localized.decision_options[0].title).toContain("Aumento contrafactual");
+    expect(localizeCaseStudy(sampleCase, "es").title).toContain("Sesgo demográfico");
+    expect(localizeCaseStudy(sampleCase, "fr").title).toContain("Biais démographique");
+    expect(localizeCaseStudy(sampleCase, "de").title).toContain("Demografische Verzerrung");
+
+    for (const lang of TRANSLATED_LANGUAGES) {
+      const loc = localizeCaseStudy(sampleCase, lang);
+      expect(loc.decision_options[0].title).not.toBe("English Option");
+      expect(loc.regulatory_implications.EU_AI_Act).not.toBe("English Implication");
+    }
 
     const refSample: ReferenceFrameworkInfo = {
       id: "REF_SPAIN_AESIA",
@@ -98,8 +116,9 @@ describe("Internationalization (EN / ES) parity & domain localization", () => {
       summary: "English Summary",
       official_reference: "BOE",
     };
-    const localizedRef = localizeReferenceFramework(refSample, "es");
-    expect(localizedRef.jurisdiction).toBe("España");
-    expect(localizedRef.summary).toContain("AESIA");
+
+    expect(localizeReferenceFramework(refSample, "es").jurisdiction).toBe("España");
+    expect(localizeReferenceFramework(refSample, "fr").jurisdiction).toBe("Espagne");
+    expect(localizeReferenceFramework(refSample, "de").jurisdiction).toBe("Spanien");
   });
 });

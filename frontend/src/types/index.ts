@@ -1,6 +1,6 @@
 /** EN: TypeScript type definitions for domain entities, API payloads, and UI application state. | ES: Definiciones de tipos TypeScript para entidades de dominio, cargas API y estado de la aplicacion UI. */
 
-export type Language = "en" | "es";
+export type Language = "en" | "es" | "fr" | "de";
 
 export type RiskTier =
   | "UNACCEPTABLE_RISK"
