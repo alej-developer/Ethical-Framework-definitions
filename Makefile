@@ -33,6 +33,8 @@ format:
 test:
 	@echo "Running Pytest test suite..."
 	cd backend && poetry run pytest -v
+	@echo "Running Vitest frontend test suite..."
+	cd frontend && npm test
 
 build:
 	@echo "Building frontend distribution..."
