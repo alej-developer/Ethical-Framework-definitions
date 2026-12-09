@@ -1,6 +1,8 @@
 # AI Ethics Interactive Simulator
 
-EN: Enterprise-grade simulation platform for auditing computational linguistics scenarios against international AI ethics regulations (EU AI Act, IEEE 7000 and 7001 standards), built upon Clean Architecture and SOLID principles. | ES: Plataforma de simulación empresarial para auditar escenarios de lingüística computacional frente a regulaciones internacionales de ética de IA (Ley de IA de la UE, normas IEEE 7000 y 7001), construida sobre Arquitectura Limpia y principios SOLID.
+An interactive simulator that audits NLP scenarios against the EU AI Act and IEEE 7000/7001.
+It classifies risk, quantifies dialect bias and data provenance, and is built with Clean Architecture (TypeScript + Python backend).
+See the README for the architecture overview and how to run it.
 
 ## Architectural Overview / Descripción Arquitectónica
 
